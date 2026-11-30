@@ -53,10 +53,10 @@ if (has('dato')) { const s = 'dato', t_d = As(s, 'mil novecientos ochenta'), t_3
     hipo(c, 310, pb(T, sec(s).t0));
     bars(c, T, sec(s).t0 + .1, Math.max(1.2, t_30 - sec(s).t0));
     pill(c, '30 DE 41 AÑOS EN VERDE', 540, 420, { size: 46, f: 'ui', col: GRN, sc: pb(T, t_30 + .2) });
-    stamp(c, '73 %', 800, 1085, T, t_73 + .2, { size: 80, col: GRN, rot: -.06 });
-    if (t_p) pill(c, 'PROMEDIO: +1,4 %', 300, 1085, { size: 42, f: 'ui', col: C.gold, sc: pb(T, t_p + .3) });
-    src(c, 'Cálculo propio · S&P 500, cierres mensuales 1985–2025 · Yahoo Finance', 1235);
-    person(c, 940, 1460, .55, { seed: 8, shirt: C.vio, flip: true, ...idle(T), look: -1, mouth: T > t_73 ? 'grin' : 'flat' });
+    stamp(c, '73 %', 800, 1125, T, t_73 + .2, { size: 76, col: GRN, rot: -.06 });
+    if (t_p) pill(c, 'PROMEDIO: +1,4 %', 300, 1125, { size: 42, f: 'ui', col: C.gold, sc: pb(T, t_p + .3) });
+    src(c, 'Cálculo propio · S&P 500, cierres mensuales 1985–2025 · Yahoo Finance', 1250);
+    person(c, 975, 1500, .5, { seed: 8, shirt: C.vio, flip: true, ...idle(T), look: -1, mouth: T > t_73 ? 'grin' : 'flat' });
   }); }
 
 // 3 · TikTok · El rally de Santa Claus

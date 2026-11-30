@@ -68,14 +68,14 @@ if (has('riesgo')) { const s = 'riesgo', t_v = As(s, 'no está vigilada'), t_f =
   scene(s, TK ? 'drop' : 'whip', (c, T, L) => {
     bg(c, T); camS(c, T, 540, 940, key(T, [[0, 1.0], [t_s, 1.0], [t_s + .5, 1.05]]) + .012 * Math.sin(L));
     tx(c, 'EL RIESGO', 540, 200, { size: 110, col: C.red, sh: C.ink, sc: pb(T, sec(s).t0 - .3) });
-    stamp(c, 'SIN VIGILANCIA', 300, 380, T, t_v + .2, { size: 44, col: C.red, rot: -.05 });
+    stamp(c, 'SIN VIGILANCIA', 300, 360, T, t_v + .2, { size: 44, col: C.red, rot: -.05 });
     // la persona que maneja la natillera se aleja con una maleta
     const g = pr(T, t_f, 1.6, x => x); jar(c, 300, 760, .9, .7, 9800);
     person(c, lerp(560, 940, g), 1200, .9, { seed: 13, shirt: C.navy, walk: T > t_f && g < 1 ? T * 8 : undefined, look: 1, mouth: 'flat', armR: [.3, .2], prop: (cc, hL, hR) => suitcase(cc, hR[0] + 20, hR[1] + 30, .8) });
     if (T > t_r) { tag(c, '¿Y SI LE ROBAN?', 760, 620, { size: 34, bg: '#FFD3CB', sc: pb(T, t_r), rot: .04 }); }
-    stamp(c, 'SIN SEGURO QUE RESPONDA', 540, 1080, T, t_s + .2, { size: 50, col: C.red, rot: -.03 });
-    src(c, 'Superintendencia de Sociedades · ABC de la captación ilegal', 1170);
-    person(c, 140, 1460, .65, { seed: 9, shirt: C.vio, ...idle(T), look: 1, mouth: 'o', brow: 1, sweat: T > t_r ? T : 0 });
+    stamp(c, 'SIN SEGURO QUE RESPONDA', 560, 470, T, t_s + .2, { size: 44, col: C.red, rot: -.03 });
+    src(c, 'Superintendencia de Sociedades · ABC de la captación ilegal', 1300);
+    person(c, 110, 1480, .55, { seed: 9, shirt: C.vio, ...idle(T), look: 1, mouth: 'o', brow: 1, sweat: T > t_r ? T : 0 });
   }); }
 
 // 4 · Ejemplo hipotético: $50.000 cada quincena → $1.200.000 en juego
@@ -104,9 +104,9 @@ if (has('banco')) { const s = 'banco', t_b = As(s, 'un banco'), t_f = As(s, 'Fog
     shield(c, 800, 640, .9, pb(T, t_f), 'FOGAFÍN');
     pill(c, 'SEGURO DE DEPÓSITOS', 540, 960, { size: 40, f: 'ui', sc: pb(T, t_f + .4) });
     pill(c, 'HASTA $50 MILLONES', 540, 1070, { size: 60, f: 'ui', col: C.gold, sc: pb(T, t_5 + .3) }); burst(c, 540, 1070, T, t_5 + .4, { R: 200 });
-    if (TK) tag(c, 'POR PERSONA Y POR ENTIDAD', 540, 1170, { size: 28, bg: C.paper, sc: pb(T, t_5 + 1.2) });
-    src(c, 'Fogafín · entidades inscritas (bancos y otras vigiladas por la Superfinanciera)', 1250);
-    person(c, 950, 1460, .6, { seed: 9, shirt: C.vio, flip: true, ...idle(T), look: -1, mouth: T > t_5 ? 'grin' : 'smile' });
+    if (TK) tag(c, 'POR PERSONA Y POR ENTIDAD', 540, 1150, { size: 28, bg: C.paper, sc: pb(T, t_5 + 1.2) });
+    src(c, 'Fogafín · entidades inscritas (bancos y otras vigiladas por la Superfinanciera)', 1225);
+    person(c, 960, 1490, .5, { seed: 9, shirt: C.vio, flip: true, ...idle(T), look: -1, mouth: T > t_5 ? 'grin' : 'smile' });
   }); }
 
 // 6 · TikTok · Ojo: recibir plata de mucha gente prometiendo ganancias puede ser captación ilegal

@@ -41,7 +41,7 @@ if (has('gancho')) { const s = 'gancho', t_r = As(s, 'mes del regalo'), t_c = As
     gift(c, 540, 820, 1.6 * pb(T, .3), T, pr(T, t_c, .5, easeOutBack), { inside: '?', isz: 150, icol: C.vio });
     person(c, 200, 1430, .8, { seed: 4, shirt: C.gold, ...idle(T), look: 1, mouth: T > t_c ? 'o' : 'smile', brow: T > t_c ? 1 : 0 });
     person(c, 880, 1430, .8, { seed: 9, shirt: C.lav, flip: true, ...idle(T, 1), look: -1, mouth: T > t_c ? 'o' : 'smile' });
-    stamp(c, 'HICIMOS LA CUENTA', 540, 1180, T, t_c + .1, { size: 54, col: C.navy, rot: -.03 });
+    stamp(c, 'HICIMOS LA CUENTA', 540, 1040, T, t_c + .1, { size: 50, col: C.navy, rot: -.03 });
   }); }
 
 // 2 · El dato: 41 diciembres, 30 en verde (73 %), promedio +1,4 %
@@ -52,10 +52,10 @@ if (has('dato')) { const s = 'dato', t_d = As(s, 'mil novecientos ochenta'), t_3
     tx(c, 'S&P 500 EN DICIEMBRE', 540, 200, { size: 80, col: C.ink, sc: pb(T, sec(s).t0 - .3), max: 1000 });
     hipo(c, 310, pb(T, sec(s).t0));
     bars(c, T, sec(s).t0 + .1, Math.max(1.2, t_30 - sec(s).t0));
-    pill(c, '30 DE 41 AÑOS EN VERDE', 540, 470, { size: 46, f: 'ui', col: GRN, sc: pb(T, t_30 + .2) });
-    stamp(c, '73 %', 820, 600, T, t_73 + .2, { size: 90, col: GRN, rot: -.06 });
-    if (t_p) pill(c, 'PROMEDIO: +1,4 %', 330, 620, { size: 42, f: 'ui', col: C.gold, sc: pb(T, t_p + .3) });
-    src(c, 'Cálculo propio · S&P 500, cierres mensuales 1985–2025 · Yahoo Finance', 1110);
+    pill(c, '30 DE 41 AÑOS EN VERDE', 540, 420, { size: 46, f: 'ui', col: GRN, sc: pb(T, t_30 + .2) });
+    stamp(c, '73 %', 800, 1085, T, t_73 + .2, { size: 80, col: GRN, rot: -.06 });
+    if (t_p) pill(c, 'PROMEDIO: +1,4 %', 300, 1085, { size: 42, f: 'ui', col: C.gold, sc: pb(T, t_p + .3) });
+    src(c, 'Cálculo propio · S&P 500, cierres mensuales 1985–2025 · Yahoo Finance', 1235);
     person(c, 940, 1460, .55, { seed: 8, shirt: C.vio, flip: true, ...idle(T), look: -1, mouth: T > t_73 ? 'grin' : 'flat' });
   }); }
 
@@ -84,11 +84,11 @@ if (has('santa')) { const s = 'santa', t_n = As(s, 'tiene nombre'), t_r = As(s, 
 if (has('pero')) { const s = 'pero', t_u = As(s, 'últimos diez años'), t_c = As(s, 'casi cero.'), t_18 = As(s, 'dos mil dieciocho'), t_22 = TK ? As(s, 'dos mil veintidós,') : null;
   hit(t_u + .1, 10, 'impact'); hit(t_c + .1, 14, 'stamp'); hit(t_18 + .3, 16, 'impact'); if (t_22) hit(t_22 + .3, 12, 'impact');
   scene(s, TK ? 'news' : 'iris', (c, T, L) => {
-    bg(c, T); camS(c, T, key(T, [[0, 540], [t_u, 540], [t_u + .8, 700]]), 900, key(T, [[0, 1.0], [t_u, 1.0], [t_u + .8, 1.45]]) + .01 * Math.sin(L));
+    bg(c, T); camS(c, T, key(T, [[0, 540], [t_u, 540], [t_u + .8, 680]]), key(T, [[0, 900], [t_u, 900], [t_u + .8, 820]]), key(T, [[0, 1.0], [t_u, 1.0], [t_u + .8, 1.2]]) + .01 * Math.sin(L));
     tx(c, 'PERO…', 540, 200, { size: 110, col: C.red, sh: C.ink, sc: pb(T, sec(s).t0 - .3) });
     bars(c, T, sec(s).t0 - 20, .1, { dim: T > t_u, hi: yr => yr >= 2016 });
-    if (T > t_u) for (let i = ND - 10; i < ND; i++) { const [yr, v] = DEC[i]; tx(c, f1(v), bxx(i), v > 0 ? BY - v * BK - 26 : BY - v * BK + 26, { size: 13, f: 'ui', col: v > 0 ? '#2B7A55' : C.red, al: pr(T, t_u + .3 + (i - ND + 10) * .05) }); }
-    if (T > t_u) tx(c, '2016–2025', 860, 1000, { size: 22, f: 'ui', col: C.ink });
+    if (T > t_u) for (let i = ND - 10; i < ND; i++) { const [yr, v] = DEC[i]; tx(c, f1(v), bxx(i), v > 0 ? BY - v * BK - 26 : BY - v * BK + 26, { size: 18, f: 'ui', col: v > 0 ? '#2B7A55' : C.red, al: pr(T, t_u + .3 + (i - ND + 10) * .05) }); }
+    if (T > t_u) tx(c, '2016–2025', 860, 1075, { size: 22, f: 'ui', col: C.ink });
     pill(c, 'PROMEDIO ÚLTIMOS 10: ≈ 0 %', 700, 520, { size: 28, f: 'ui', col: C.gold, sc: pb(T, t_c + .1) });
     stamp(c, '2018: −9,2 %', 640, 640, T, t_18 + .3, { size: 38, col: C.red, rot: -.05 });
     if (t_22) stamp(c, '2022: −5,9 %', 820, 1060, T, t_22 + .3, { size: 32, col: C.red, rot: .04 });
@@ -102,7 +102,7 @@ if (has('ojo')) { const s = 'ojo', t_n = As(s, 'este noviembre'), t_8 = As(s, 'c
     bg(c, T); camS(c, T, 540, 940, 1.0 + .012 * Math.sin(L));
     tx(c, 'ESTE NOVIEMBRE', 540, 200, { size: 96, col: C.ink, sc: pb(T, sec(s).t0 - .3) });
     const y0 = 760, k = 34; ln(c, [[120, y0], [960, y0]], { w: 5, straight: true, seed: 8400 });
-    const ga = pr(T, t_8, .6, easeIO), gb = pr(T, t_5, .6, easeIO);
+    const ga = pr(T, Math.min(t_8, sec(s).t0 + .4), .8, easeIO), gb = pr(T, t_5, .6, easeIO);
     if (ga > 0) shp(c, R4(220, y0, 220, 8.6 * k * ga), C.red, { sharp: true, w: 5, lc: C.ink, seed: 8401, hatch: shade(C.red, .6), hal: .25 });
     if (gb > 0) shp(c, R4(640, y0 - 5.6 * k * gb, 220, 5.6 * k * gb), GRN, { sharp: true, w: 5, lc: C.ink, seed: 8402, hatch: shade(GRN, .6), hal: .25 });
     pill(c, '−8,6 %', 330, y0 + 8.6 * k + 60, { size: 46, f: 'ui', col: '#FFB4A6', sc: pb(T, t_8 + .5) }); tx(c, '16–20 NOV', 330, y0 - 40, { size: 24, f: 'ui', al: pr(T, t_8) });

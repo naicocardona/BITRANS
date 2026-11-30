@@ -44,8 +44,8 @@ if (has('gancho')) { const s = 'gancho', t_m = As(s, 'mil dólares'), t_e = As(s
     tx(c, 'EN NVIDIA…', 540, 290, { size: 84, col: C.green, sh: C.ink, sc: pb(T, t_e), max: 1000 });
     chart(c, T, [['nv', C.green, t_e, Math.max(1, t_5 - t_e + .2)]]);
     if (T > t_5 + .2) { pill(c, 'USD 58.168', 700, 430, { size: 76, f: 'ui', col: C.gold, sc: pb(T, t_5 + .2) }); burst(c, gxx(NM - 1), gyy(SER.nv[NM - 1]), T, t_5 + .3, { R: 220 }); }
-    person(c, 900, 1470, .7, { seed: 4, shirt: C.gold, flip: true, ...idle(T), look: -1, mouth: T > t_5 ? 'o' : 'smile', brow: T > t_5 ? 1 : 0, jump: T > t_5 + .3 && T < t_5 + 1 ? 30 * Math.sin((T - t_5 - .3) / .7 * Math.PI) : 0 });
-    src(c, 'Yahoo Finance · cierres mensuales ajustados (dividendos y splits) · dic. 2016 → 30 nov. 2026 · eje logarítmico', 1240);
+    person(c, 930, 1495, .58, { seed: 4, shirt: C.gold, flip: true, ...idle(T), look: -1, mouth: T > t_5 ? 'o' : 'smile', brow: T > t_5 ? 1 : 0, jump: T > t_5 + .3 && T < t_5 + 1 ? 30 * Math.sin((T - t_5 - .3) / .7 * Math.PI) : 0 });
+    src(c, 'Yahoo Finance · cierres mensuales ajustados (dividendos y splits) · dic. 2016 → 30 nov. 2026 · eje logarítmico', 1218);
   }); }
 
 // 2 · TikTok · 58 veces tu plata · «suena fácil, ¿cierto?»
@@ -83,8 +83,8 @@ if (has('indice')) { const s = 'indice', t_s = As(s, 'ese ene pe'), t_q = As(s, 
     tag(c, 'LAS 500 GRANDES DE EE. UU.', 540, 290, { size: 30, bg: C.paper, sc: pb(T, t_q) });
     chart(c, T, [['nv', 'rgba(63,175,122,.35)', sec(s).t0 - 30, .1], ['kh', 'rgba(217,96,79,.35)', sec(s).t0 - 30, .1], ['sp', C.vio, t_s, Math.max(1, t_3 - t_s + .2)]]);
     if (T > t_3 + .2) { pill(c, 'USD 3.281', 700, gyy(SER.sp[NM - 1]) - 80, { size: 60, f: 'ui', col: C.gold, sc: pb(T, t_3 + .2) }); tag(c, 'SOLO PRECIO, SIN DIVIDENDOS', 700, gyy(SER.sp[NM - 1]) - 170, { size: 24, bg: C.paper, sc: pb(T, t_3 + .8) }); }
-    person(c, 160, 1470, .65, { seed: 3, shirt: C.gold, ...idle(T), look: 1, mouth: 'smile' });
-    src(c, 'Yahoo Finance · S&P 500 (índice): 2.238,83 (dic. 2016) → 7.344,73 (30 nov. 2026)', 1240);
+    person(c, 130, 1495, .55, { seed: 3, shirt: C.gold, ...idle(T), look: 1, mouth: 'smile' });
+    src(c, 'Yahoo Finance · S&P 500 (índice): 2.238,83 (dic. 2016) → 7.344,73 (30 nov. 2026)', 1218);
   }); }
 
 // 5 · El truco: hoy sabemos cuál ganó; en 2016 eran dos puertas iguales
@@ -127,7 +127,7 @@ if (has('cierre')) { const s = 'cierre', t_q = As(s, 'escoger una sola,'), t_c =
     tx(c, 'EN 2016, CON UNA SOLA…', 540, 300, { size: 60, col: C.chalk, sh: C.goldD, clipP: pr(T, t_q - .3, .6, easeIO), max: 1000 });
     tx(c, '¿CUÁL HABRÍAS ESCOGIDO?', 540, 420, { size: 76, col: C.gold, sh: null, sc: pb(T, t_c), max: 1000 });
     [['NVIDIA', C.green, 300], ['KRAFT HEINZ', C.red, 780]].forEach(([w, col, x], k) => { const g = pb(T, t_c + .3 + k * .2); if (g <= 0) return; c.save(); c.translate(x, 680); c.scale(g, g);
-      shp(c, R4(-200, -70, 400, 140), col, { w: 5, lc: C.chalk, seed: 6500 + k }); tx(c, w, 0, 4, { size: 48, f: 'ui', col: C.paper, sh: null, max: 360 }); c.restore(); });
+      shp(c, R4(-180, -65, 360, 130), col, { w: 5, lc: C.chalk, seed: 6500 + k }); tx(c, w, 0, 4, { size: 44, f: 'ui', col: C.paper, sh: null, max: 360 }); c.restore(); });
     tx(c, 'CUÉNTALO EN LOS COMENTARIOS', 540, 860, { size: 40, col: C.lav, sh: null, clipP: pr(T, t_c + 1.0, .6, easeIO), max: 1000 });
     const ke = pr(T, t_end + .15, .5); if (ke > 0) { tx(c, 'Contenido educativo. No es una recomendación de inversión.', 540, 1380, { size: 30, f: 'ui', col: C.chalk, al: ke, max: 980 }); tx(c, 'TITÁN HOLDING', 540, 1450, { size: 50, col: C.gold, sh: null, al: ke }); }
   }, true); }

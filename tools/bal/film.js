@@ -110,8 +110,8 @@ if (has('leccion')) { const s = 'leccion', t_d = As(s, 'por diversión'), t_f = 
     tx(c, '¿NO JUGAR NUNCA?', 540, 200, { size: 90, col: C.ink, sc: pb(T, sec(s).t0 - .3), max: 1000 });
     tag(c, 'POR DIVERSIÓN', 300, 380, { size: 34, bg: '#CFE8D5', sc: pb(T, t_d), rot: -.04 });
     tag(c, 'CON PLATA QUE NO TE HAGA FALTA', 600, 470, { size: 30, bg: C.goldL, sc: pb(T, t_f), rot: .03 });
-    ticket(c, 330, 780, 1.6 * pb(T, t_e - .2), -.08, 7600); tx(c, 'ENTRETENIMIENTO', 330, 920, { size: 32, f: 'ui', col: C.green, al: pr(T, t_e) });
-    c.save(); c.translate(760, 780); c.scale(pb(T, t_p - .2), pb(T, t_p - .2)); shp(c, R4(-150, -100, 300, 200), C.paper, { sharp: true, w: 4, lc: C.ink, seed: 7610 }); tx(c, 'PLAN DE', 0, -30, { size: 34, f: 'ui', col: C.ink, sh: null }); tx(c, 'AHORRO', 0, 20, { size: 34, f: 'ui', col: C.ink, sh: null });
+    ticket(c, 330, 780, 1.6 * pb(T, sec(s).t0 + .2), -.08, 7600); tx(c, 'ENTRETENIMIENTO', 330, 920, { size: 32, f: 'ui', col: C.green, al: pr(T, t_e) });
+    c.save(); c.translate(760, 780); c.scale(pb(T, sec(s).t0 + .5), pb(T, sec(s).t0 + .5)); shp(c, R4(-150, -100, 300, 200), C.paper, { sharp: true, w: 4, lc: C.ink, seed: 7610 }); tx(c, 'PLAN DE', 0, -30, { size: 34, f: 'ui', col: C.ink, sh: null }); tx(c, 'AHORRO', 0, 20, { size: 34, f: 'ui', col: C.ink, sh: null });
     if (T > t_p + .2) { const q = pr(T, t_p + .2, .3); ln(c, [[-130, -80], [-130 + 260 * q, 80]], { w: 12, col: C.red, straight: true, seed: 7611 }); ln(c, [[-130, 80], [-130 + 260 * q, -80]], { w: 12, col: C.red, straight: true, seed: 7612 }); } c.restore();
     person(c, 540, 1470, .75, { seed: 5, shirt: C.gold, ...idle(T), mouth: 'smile', armL: [2.4, .4] });
   }); }

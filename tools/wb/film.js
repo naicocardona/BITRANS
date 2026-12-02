@@ -59,8 +59,8 @@ if (has('gancho')) { const s = 'gancho', t_m = As(s, 'Murió Warren'), t_9 = As(
       pill(c, 'USD ' + fmt(v >= 54900000 ? 55000000 : v), 470, 1010, { size: 66, f: 'ui', col: C.gold, sc: pb(T, t_1 - .2) });
       tag(c, '1965 → 2024', 470, 1110, { size: 30, bg: C.paper, sc: pb(T, t_1) }); }
     if (T > t_5 + .3) burst(c, 470, 1010, T, t_5 + .3, { R: 230 });
-    person(c, 150, 1480, .6, { seed: 9, shirt: C.lav, ...idle(T), look: 1, mouth: 'o', brow: 1 });
-    src(c, 'Berkshire Hathaway (1 dic. 2026) · carta anual 2024: +5.502.284 % (1965–2024)', 1230);
+    person(c, 120, 1500, .5, { seed: 9, shirt: C.lav, ...idle(T), look: 1, mouth: 'o', brow: 1 });
+    src(c, 'Berkshire Hathaway (1 dic. 2026) · carta anual 2024: +5.502.284 % (1965–2024)', 1185);
   }); }
 
 // 2 · TikTok · Inicio: Omaha, 1930 · a los 11 años, sus primeras acciones
@@ -72,7 +72,7 @@ if (has('inicio')) { const s = 'inicio', t_o = As(s, 'Omaha,'), t_3 = As(s, 'mil
     tx(c, 'QUIÉN FUE', 540, 190, { size: 96, col: C.ink, sc: pb(T, sec(s).t0 - .3) });
     usa(c, 540, 640, 12, C.goldL, pb(T, sec(s).t0 + .1)); pinAt(c, ox, oy, pb(T, t_o), 'OMAHA · 1930');
     // niño genérico con alcancía: a los 11 años
-    if (T > t_1 - .2) { person(c, 300, 1430, .55 * pb(T, t_1 - .2), { seed: 15, shirt: C.gold, ...idle(T), look: 1, mouth: 'grin', armR: [1.4, .9] });
+    if (T > t_1 - .2) { person(c, 130, 1490, .5 * pb(T, t_1 - .2), { seed: 15, shirt: C.gold, ...idle(T), look: 1, mouth: 'grin', armR: [1.4, .9] });
       pill(c, '11 AÑOS: SUS PRIMERAS ACCIONES', 620, 1080, { size: 38, f: 'ui', col: C.gold, sc: pb(T, t_1 + .2) }); }
     src(c, 'Mapa: Natural Earth · Biography.com, Wikipedia', 1230);
   }); }

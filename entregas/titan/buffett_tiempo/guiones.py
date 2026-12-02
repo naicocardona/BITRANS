@@ -19,6 +19,6 @@ TK = [
  ("cierre", "¿A qué edad empezaste tú a invertir? ¿O todavía no has empezado? Contenido educativo. No es una recomendación de inversión."),
 ]
 text = lambda L: " ".join(t for _, t in L)
-MAP = [("Báfet", "Buffett"), ("Jáusel", "Housel"), ("noventa y siete por ciento", "97 %"), ("sesenta y cinco años", "65 años"), ("sesenta y cinco.", "65."),
+MAP = [("Báfet", "Buffett"), ("Jáusel", "Housel"), ("noventa y siete por ciento", "97 %"), ("sesenta y cinco años", "65 años"), ("sesenta y cinco", "65"),
        ("ochenta y cuatro mil quinientos millones de dólares", "USD 84.500 millones"), ("ochenta y un mil quinientos", "USD 81.500 millones"), ("once años", "11 años"),
        ("ochenta años", "80 años"), ("treinta", "30"), ("sesenta", "60"), ("once coma nueve millones de dólares", "USD 11,9 millones"), ("once coma nueve millones", "USD 11,9 millones")]

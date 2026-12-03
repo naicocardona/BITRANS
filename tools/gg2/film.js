@@ -34,8 +34,8 @@ function hipo(c, y = 330, k = 1) { tag(c, 'EJEMPLO HIPOTÉTICO', 540, y, { size:
 function lender(c, T, x = 820, y = 1440, s = 1.0, o = {}) { person(c, x, y, s, { seed: 7, shirt: C.navy, flip: true, ...idle(T, 1), mouth: o.mouth || 'grin', armR: [1.3, .2], look: -1 }); tag(c, 'PRESTAMISTA', x, y + 50, { size: 24, bg: C.paper }); }
 function scale2(c, x, y, s, T, a, b, k = 1) { if (k <= 0) return; c.save(); c.translate(x, y); c.scale(s * k, s * k); // balanza: barras comparadas
   ln(c, [[0, -260], [0, 160]], { w: 8, straight: true, seed: 9700 }); shp(c, R4(-120, 160, 240, 30), C.ink, { sharp: true, line: false });
-  const tilt = .25 * pr(T, b.t, .8, easeOutBack); c.save(); c.translate(0, -260); c.rotate(-tilt); ln(c, [[-300, 0], [300, 0]], { w: 8, straight: true, seed: 9701 });
-  for (const [sx, it] of [[-300, a], [300, b]]) { c.save(); c.translate(sx, 0); c.rotate(tilt); ln(c, [[-60, 0], [0, 120], [60, 0]], { w: 3, straight: true, seed: 9702 + sx });
+  const tilt = .25 * pr(T, b.t, .8, easeOutBack); c.save(); c.translate(0, -260); c.rotate(tilt); ln(c, [[-300, 0], [300, 0]], { w: 8, straight: true, seed: 9701 });
+  for (const [sx, it] of [[-300, a], [300, b]]) { c.save(); c.translate(sx, 0); c.rotate(-tilt); ln(c, [[-60, 0], [0, 120], [60, 0]], { w: 3, straight: true, seed: 9702 + sx });
     shp(c, R4(-90, 120, 180, 20), it.col, { sharp: true, w: 4, lc: C.ink, seed: 9705 + sx }); pill(c, it.label, 0, 190, { size: 34, f: 'ui', col: it.pc, sc: pb(T, it.t) }); c.restore(); }
   c.restore(); c.restore(); }
 
@@ -61,9 +61,9 @@ if (has('cuenta')) { const s = 'cuenta', t_m = As(s, TK ? 'es al mes.' : 'es al 
   hit(t_m + .1, 12, 'stamp'); hit(t_7 + .3, 18, 'impact'); if (t_u) { hit(t_u + .2, 10, 'ping'); hit(t_27 + .2, 16, 'stamp'); }
   scene(s, 'whip', (c, T, L) => {
     bg(c, T); camS(c, T, 540, 940, key(T, [[0, 1.0], [t_7, 1.0], [t_7 + .5, 1.06]]) + .012 * Math.sin(L));
-    tx(c, 'PERO ES AL MES', 540, 200, { size: 96, col: C.ink, sc: pb(T, t_m - .2), max: 1000 });
+    tx(c, 'PERO ES AL MES', 540, 200, { size: 96, col: C.ink, sc: pb(T, sec(s).t0 - .2), max: 1000 });
     // 12 meses que multiplican: 1,2 × 1,2 × …
-    for (let k = 0; k < 12; k++) { const g = pb(T, t_m + .2 + k * .12); if (g <= 0) continue; const x = 160 + (k % 6) * 152, y = 360 + Math.floor(k / 6) * 120;
+    for (let k = 0; k < 12; k++) { const g = pb(T, Math.min(t_m, sec(s).t0 + .6) + k * .12); if (g <= 0) continue; const x = 160 + (k % 6) * 152, y = 360 + Math.floor(k / 6) * 120;
       c.save(); c.translate(x, y); c.scale(g, g); shp(c, R4(-62, -44, 124, 88), C.paper, { sharp: true, w: 3, lc: C.ink, seed: 9600 + k }); tx(c, '×1,2', 0, 2, { size: 34, f: 'ui', col: C.red, sh: null }); c.restore(); }
     stamp(c, '791 % AL AÑO', 540, 690, T, t_7 + .3, { size: 100, col: C.red, rot: -.04 });
     tag(c, 'EFECTIVO ANUAL · (1,2¹² − 1)', 540, 820, { size: 28, bg: C.paper, sc: pb(T, t_7 + .8) });

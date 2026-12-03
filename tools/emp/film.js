@@ -124,7 +124,7 @@ if (has('tiempo')) { const s = 'tiempo', t_t = As(s, 'darle tiempo,'), t_r = As(
     bg(c, T); camS(c, T, 540, 940, key(T, [[0, 1.0], [t_m, 1.0], [t_m + .5, 1.06]]) + .012 * Math.sin(L));
     stepCard(c, 540, 220, 4, 'DARLE TIEMPO', C.goldL, pb(T, sec(s).t0 - .2));
     // pantalla en rojo y persona que NO vende
-    const g = pb(T, t_r - .4); if (g > 0) { c.save(); c.translate(540, 640); c.scale(g, g); shp(c, R4(-260, -170, 520, 340), C.ink, { w: 5, lc: C.ink, seed: 9400 });
+    const g = pb(T, sec(s).t0 + .2); if (g > 0) { c.save(); c.translate(540, 640); c.scale(g, g); shp(c, R4(-260, -170, 520, 340), C.ink, { w: 5, lc: C.ink, seed: 9400 });
       c.fillStyle = '#FDECEA'; c.fillRect(-240, -150, 480, 300); ln(c, [[-200, -100], [-120, -40], [-40, -70], [40, 20], [120, 0], [200, 90]], { w: 8, col: C.red, seed: 9401 }); tx(c, '−20 %', 120, -90, { size: 50, f: 'ui', col: C.red, sh: null }); c.restore(); }
     tag(c, 'NO VENDER POR MIEDO', 540, 900, { size: 34, bg: '#CFE8D5', sc: pb(T, t_r + .3) });
     stamp(c, 'MENTE FINANCIERA', 540, 1040, T, t_m + .1, { size: 70, col: C.goldD, rot: -.04 });

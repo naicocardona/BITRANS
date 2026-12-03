@@ -100,9 +100,9 @@
   - **Reflexión con varios personajes (17 nov 2026):** Lady prefiere varios personajes del kit híbrido (como los videos de siempre) antes que una sola persona de cerca. Plantilla: `tools/env/film.js` (mesa familiar con burbujas, «tú» con camiseta dorada).
   - **Reflexiones y videos emotivos (12 nov 2026):** Lady rechazó la versión «escalera» (persona pequeña y lejana: «no me identifico»). Aprobó el estilo «escenas de cerca»: `tools/ref2/` (`paint.js` con `closeFace`, `backView`, manos, lluvia, grano; `film.js`; `build.sh`). Personaje A1: pelo corto y camiseta básica negra. Antes de animar, mostrar 3 imágenes fijas para aprobar.
   - Mapas reales: `tools/geo/` (Natural Earth vía world-atlas, ISC). Ejemplo de uso: `tools/her/build.sh`, que inyecta `GEO`.
-  - **Pronunciación de Juan (ElevenLabs):** escribir «Envidia» (Nvidia), «Yensen Huang» (Jensen Huang) y «ese ene pe quinientos» (S&P 500). En pantalla se corrigen con el MAP de `voice.py`.
+  - **Pronunciación de Juan (ElevenLabs):** escribir «Envidia» (Nvidia), «Yensen Huang» (Jensen Huang) y «es y pe quinientos» (S&P 500; Lady, 3 dic 2026: se dice «S y P», no «ese ene pe»). En pantalla se corrigen con el MAP de `voice.py`.
   - Si un brief dice «no gastar créditos», igual se usa Juan de ElevenLabs. Lady lo confirmó el 9 nov 2026: «usa elevenlabs como siempre, con las de titan».
-  - `align_asr.py` convierte las cifras de Whisper a palabras («10,800», decimales «4,3 %» y «SNP» → «ese ene pe»). Así `sync_check` deja de bajar en los videos con números.
+  - `align_asr.py` convierte las cifras de Whisper a palabras («10,800», decimales «4,3 %» y «SNP»/«SyP»/«S y P» → «es y pe»; `hd_voice.py` ya pone «S&P 500» en pantalla). Así `sync_check` deja de bajar en los videos con números.
 - Mejoras aprobadas por evaluar (inspiradas en la skill claude-animated-shorts, solo técnicas, MIT):
   - QA cuadro por cuadro (negro, blanco, congelado, saltos, volumen): **hecho**;
   - cámara que nunca queda quieta y sacudidas en golpes;

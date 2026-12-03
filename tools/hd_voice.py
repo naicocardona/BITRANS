@@ -5,7 +5,7 @@ import os, sys, re, json, numpy as np, soundfile as sf
 R = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, R); sys.path.insert(0, os.path.abspath(sys.argv[1]))
 import align_asr, guiones
 W = os.environ.get("BITRANS_WORK", "/home/user/bitrans_work") + "/" + sys.argv[2]
-MAP = sorted(getattr(guiones, "MAP", []), key=lambda kv: -len(kv[0].split())); PAUSAS = getattr(guiones, "PAUSAS", {})
+MAP = sorted(getattr(guiones, "MAP", []) + [("es y pe quinientos", "S&P 500")], key=lambda kv: -len(kv[0].split())); PAUSAS = getattr(guiones, "PAUSAS", {})
 def norm(w): return re.sub(r"[^\wáéíóúñü]", "", w.lower())
 def display(words):
     out, i = [], 0

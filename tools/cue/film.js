@@ -63,7 +63,7 @@ if (has('novenas')) { const s = 'novenas', t_9 = As(s, 'nueve noches'), K = [['b
     K.forEach(([, ic, lab], i) => { const k = pb(T, tk[i] - .1); if (k <= 0) return; const x = 290 + (i % 2) * 500, y = 700 + Math.floor(i / 2) * 290; c.save(); c.translate(x, y); c.scale(k, k);
       shp(c, blob(0, 0, 130, 110, 5400 + i, { n: 26, amp: .05 }), C.paper, { w: 4, lc: C.ink, seed: 5400 + i }); icon(c, ic, 0, 0, 1); c.restore(); tag(c, lab, x, y + 130, { size: 26, bg: C.paper, sc: k, seed: 5410 + i });
       const u = pr(T, tk[i] + .2, 1.0, x => x); if (u > 0 && u < 1) { c.save(); c.globalAlpha = 1 - u; tx(c, '−$', x + 110, y - 70 - u * 80, { size: 44, col: C.red, sh: null }); c.restore(); } });
-    person(c, 540, 1345, .4, { seed: 5, shirt: YOU, ...idle(T), look: 0, mouth: T > tk[3] ? 'o' : 'smile' });
+    person(c, 540, 1345, .58, { seed: 5, shirt: YOU, ...idle(T), look: 0, mouth: T > tk[3] ? 'o' : 'smile' });
   }); }
 
 // 3 · Lo que viene después: intercambio, regalos, estrenos, «ya que es diciembre»
@@ -77,7 +77,7 @@ if (has('lista')) { const s = 'lista', K0 = TK ? [] : [['buñuelos', 'bunuelo', 
     if (t_24 && T > t_24) { tag(c, '24 DIC', 380, 700, { size: 32, bg: '#FFD3CB', sc: pb(T, t_24), rot: -.05 }); tag(c, '31 DIC', 700, 700, { size: 32, bg: '#FFD3CB', sc: pb(T, t_24 + .4), rot: .05 }); }
     const tl = tk[n]; if (T > tl) { stamp(c, '«YA QUE ES DICIEMBRE»', 540, 870, T, tl + .1, { size: 54, col: C.red, rot: -.04 }); for (let k = 0; k < 7; k++) { const u = pr(T, tl + k * .07, 1.1, x => x); if (u > 0 && u < 1) coin(c, 540 + Math.cos(k * 2.3) * 420 * u, 870 + Math.sin(k * 2.3) * 260 * u + 280 * u * u, 26, u * 8); } }
     // persona cargando bolsas que crecen
-    const nb = tk.filter(t => T > t).length; person(c, 540, 1345, .48, { seed: 5, shirt: YOU, ...idle(T), look: 0, mouth: nb >= K.length ? 'o' : 'smile', brow: nb >= 3 ? 1 : 0, sweat: nb >= K.length ? T : 0,
+    const nb = tk.filter(t => T > t).length; person(c, 540, 1345, .6, { seed: 5, shirt: YOU, ...idle(T), look: 0, mouth: nb >= K.length ? 'o' : 'smile', brow: nb >= 3 ? 1 : 0, sweat: nb >= K.length ? T : 0,
       prop: (cc, hL, hR) => { for (let k = 0; k < Math.min(nb, 4); k++) { icon(cc, k % 2 ? 'regalo' : 'bolsa', (k % 2 ? hR[0] + 30 : hL[0] - 30), (k % 2 ? hR[1] : hL[1]) + 30 - Math.floor(k / 2) * 70, .55); } } });
   }); }
 
@@ -95,8 +95,8 @@ if (has('cuenta')) { const s = 'cuenta', t_e = TK ? As(s, 'cuenta de ejemplo:') 
       shp(c, R4(-380, 0, 760, h), C.paper, { sharp: true, w: 5, lc: C.ink, seed: 5601 }); tx(c, 'DICIEMBRE', 0, 55, { size: 34, f: 'ui', col: C.goldD });
       rows.forEach(([a, b, t], i) => { if (T < t - .1) return; const k = pb(T, t - .1), y = 140 + i * 100; c.save(); c.globalAlpha = Math.min(1, k); tx(c, a, -350, y, { size: 32, f: 'ui', col: C.ink, al: 1, align: 'left' }); tx(c, b, 340, y, { size: 42, f: 'ui', col: C.red, align: 'right' }); c.restore(); ln(c, [[-350, y + 45], [350, y + 45]], { w: 2, col: '#C9C2B0', straight: true, seed: 5610 + i }); });
       if (T > t_m) { ln(c, [[-350, 140 + nOn * 100 - 20], [350, 140 + nOn * 100 - 20]], { w: 5, straight: true, seed: 5620 }); tx(c, 'TOTAL  $1.120.000', 0, 140 + nOn * 100 + 40, { size: 52, f: 'ui', col: C.ink, sc: pb(T, t_m) }); } c.restore(); }
-    if (T > t_m) { stamp(c, '+ DE $1.100.000 EN UN MES', 540, 1150, T, t_m + .15, { size: 50, col: C.red, rot: -.03 }); burst(c, 540, 1150, T, t_m + .15, { R: 280, col: C.red }); }
-    person(c, 960, 1345, .4, { seed: 7, shirt: C.vio, ...idle(T), look: -1, mouth: T > t_m ? 'o' : 'smile', brow: T > t_m ? 1 : 0 });
+    if (T > t_m) { stamp(c, '+ DE $1.100.000 EN UN MES', 500, 1150, T, t_m + .15, { size: 44, col: C.red, rot: -.03 }); burst(c, 540, 1150, T, t_m + .15, { R: 280, col: C.red }); }
+    person(c, 985, 1345, .55, { seed: 7, shirt: C.vio, ...idle(T), look: -1, mouth: T > t_m ? 'o' : 'smile', brow: T > t_m ? 1 : 0 });
     src(c, 'Cifras de ejemplo, no son un promedio medido · 270.000 + 300.000 + 250.000 + 300.000 = 1.120.000', 1400);
   }); }
 
@@ -109,7 +109,7 @@ if (has('tarjeta')) { const s = 'tarjeta', t_t = As(s, 'tarjeta'), t_12 = As(s, 
     const kc = pb(T, t_t - .1); if (kc > 0) { c.save(); c.translate(540, 400); c.rotate(-.05 + .03 * Math.sin(T * 2)); c.scale(kc, kc); shp(c, R4(-220, -130, 440, 260), C.navy, { sharp: true, w: 5, lc: C.ink, seed: 5701 }); shp(c, R4(-170, -60, 80, 60), C.gold, { sharp: true, w: 3, lc: C.ink, seed: 5702 }); tx(c, '**** **** ****', 0, 60, { size: 34, f: 'ui', col: C.chalk }); c.restore(); }
     cuotas(c, 540, 700, 1000, T, t_12, t_j); if (T > t_12) tag(c, '12 CUOTAS', 540, 590, { size: 32, bg: C.goldL, sc: pb(T, t_12 + .2) });
     if (T > t_j) { arrow(c, [540, 1000], [300, 770], pr(T, t_j, .5), { col: C.red, bend: 40, w: 7 }); icon(c, 'natilla', 580, 1010, 1.3 * pb(T, t_n - .1)); tag(c, 'LA NATILLA DE DICIEMBRE', 580, 1110, { size: 30, bg: '#FFD3CB', sc: pb(T, t_n) }); }
-    person(c, 900, 1345, .42, { seed: 5, shirt: YOU, ...idle(T), look: -1, mouth: T > t_j ? 'o' : 'flat', brow: T > t_j ? 1 : 0, sweat: T > t_n ? T : 0 });
+    person(c, 900, 1345, .58, { seed: 5, shirt: YOU, ...idle(T), look: -1, mouth: T > t_j ? 'o' : 'flat', brow: T > t_j ? 1 : 0, sweat: T > t_n ? T : 0 });
     src(c, 'Ejemplo: compras de diciembre diferidas a 12 cuotas; la cuota 6 cae en junio, más los intereses de la tarjeta', 1400);
   }); }
 
@@ -126,7 +126,7 @@ if (has('leccion')) { const s = 'leccion', t_c = As(s, 'no celebrar.'), t_n = As
     // una bolsa que intenta entrar y rebota
     if (T > t_nc - .4) { const u = pr(T, t_nc - .4, 1.2, x => x), bx = lerp(1100, 560, Math.min(1, u * 2)) + (u > .5 ? (u - .5) * 900 : 0), by = 560 - Math.sin(Math.min(1, u * 2) * Math.PI) * 120 - (u > .5 ? Math.sin((u - .5) * 2 * Math.PI) * 160 : 0);
       icon(c, 'bolsa', bx, by, 1); if (u > .5) tag(c, 'NO CABE, NO SE COMPRA', 540, 620, { size: 32, bg: C.goldL, sc: pb(T, t_nc + .2) }); }
-    person(c, 540, 1345, .42, { seed: 5, shirt: YOU, ...idle(T), look: 0, mouth: T > t_nc ? 'grin' : 'smile', nod: T > t_nc ? T : 0 });
+    person(c, 540, 1345, .58, { seed: 5, shirt: YOU, ...idle(T), look: 0, mouth: T > t_nc ? 'grin' : 'smile' });
   }); }
 
 // 7 · Cierre (noche): ¿cuánto llevas gastado este diciembre?
@@ -140,7 +140,7 @@ if (has('cierre')) { const s = 'cierre', t_q = As(s, 'Cuánto llevas'), t_cc = A
     for (let k = 0; k < 14; k++) { const u = (k + .5) / 14, a = .4 + .6 * Math.abs(Math.sin(T * 2.4 + k)); c.save(); c.globalAlpha = a; c.fillStyle = [C.gold, C.red, C.lav, C.green][k % 4]; c.beginPath(); c.arc(20 + u * 1040, 104 + Math.sin(u * Math.PI) * 70, 12, 0, TAU); c.fill(); c.restore(); }
     if (!TK) { cuotas(c, 540, 300, 1000, T, t_t, t_j); if (T > t_n) tag(c, 'PONLE UN NÚMERO A DICIEMBRE', 540, 410, { size: 32, bg: C.goldL, sc: pb(T, t_n) }); }
     else tx(c, 'TU TURNO', 540, 260, { size: 96, col: C.chalk, sh: C.goldD, clipP: pr(T, sec(s).t0 - .3, .7, easeIO) });
-    [[260, YOU, 1], [540, C.lav, 0], [820, C.vio, -1]].forEach(([x, sh, lk], i) => person(c, x, 1170, .42, { seed: 70 + i, shirt: sh, ...idle(T, i), look: lk, mouth: 'smile' }));
+    [[220, YOU, 1], [540, C.lav, 0], [860, C.vio, -1]].forEach(([x, sh, lk], i) => person(c, x, 1250, .55, { seed: 70 + i, shirt: sh, ...idle(T, i), look: lk, mouth: 'smile' }));
     const kq = pb(T, t_q - .3); if (kq > 0) card(c, 540, 680 + 8 * Math.sin(T * 1.7), 900, 290, { sc: kq, rot: .01 * Math.sin(T * 1.3), bg: C.paper, band: C.gold, seed: 5950, draw: (cc) => { tx(cc, 'CUÉNTAME EN LOS COMENTARIOS', 0, -110, { size: 30, f: 'ui', col: C.ink });
       tx(cc, '¿Cuánto llevas gastado', 0, -10, { size: 60, f: 'hand', col: C.ink, sh: null }); tx(cc, 'este diciembre?', 0, 68, { size: 60, f: 'hand', col: C.goldD, sh: null }); } });
     const ke = pr(T, Math.max(t_cc, t_end - 1.5), .5); if (ke > 0) tx(c, 'Contenido educativo. No es una recomendación de inversión.', 540, 1460, { size: 30, f: 'ui', col: C.chalk, al: ke, max: 980 });
@@ -149,5 +149,5 @@ if (has('cierre')) { const s = 'cierre', t_q = As(s, 'Cuánto llevas'), t_cc = A
 
 // ================= portada =================
 function cover(c) { const k = SC.findIndex(x => x.id === 'cuenta'), t = As('cuenta', 'un millón cien mil'); drawScene(c, SC[k], Math.min(t + 1.0, SC[k].t1 - .05)); resetT(c); INKC = C.ink;
-  shp(c, R4(40, 40, 1000, 150), C.navy, { sharp: true, w: 5, lc: C.ink, seed: 9901 }); tx(c, 'LA CUESTA DE ENERO', 540, 95, { size: 56, col: C.gold, sh: null }); tx(c, 'EMPIEZA EL 16 DE DICIEMBRE', 540, 155, { size: 36, f: 'ui', col: C.chalk }); }
+  shp(c, R4(30, 30, 1020, 215), C.navy, { sharp: true, w: 5, lc: C.ink, seed: 9901 }); tx(c, 'LA CUESTA DE ENERO', 540, 105, { size: 64, col: C.gold, sh: null }); tx(c, 'EMPIEZA EL 16 DE DICIEMBRE', 540, 185, { size: 40, f: 'ui', col: C.chalk }); }
 startFilm('cuesta-enero', cover);

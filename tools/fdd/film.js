@@ -6,7 +6,7 @@ const sec = id => SEC[id];
 const has = id => !!SEC[id];
 const YOU = C.gold;
 const DEC = 'sube';          // 'sube' | 'quieta'  ← se ajusta con el dato oficial
-const VOTO_TXT = '10 – 2';   // ← votación real
+const VOTO_TXT = '12 – 0';   // ← votación real
 const RANGO = DEC === 'sube' ? '4 % – 4,25 %' : '3,75 % – 4 %';
 function src(c, s, y = 1400) { tx(c, s, 540, y, { size: 22, f: 'ui', al: .75, max: 1000 }); }
 function coin(c, x, y, r, rot = 0, sym = '$') { c.save(); c.translate(x, y); c.rotate(rot); shp(c, blob(0, 0, r, r, 1700, { n: 22, amp: .03 }), C.gold, { w: 4, lc: C.ink, seed: 1700 }); tx(c, sym, 0, 3, { size: r * 1.1, col: C.ink, sh: null }); c.restore(); }

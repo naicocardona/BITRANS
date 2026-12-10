@@ -37,9 +37,11 @@ if (has('gancho')) { const s = 'gancho', t_5 = As(s, 'Cinco amigos'), t_1 = As(s
     tx(c, '5 EMPEZARON', 540, 235, { size: 100, col: C.ink, sc: 1 + settle(T, .05, { amp: .12, freq: 3, decay: 5 }) });
     if (T > t_1) tx(c, 'SOLO 1 SIGUE', 540, 560, { size: 104, col: C.goldD, sh: C.ink, sc: pb(T, t_1) });
     hipo(c, 345);
-    const fade = pr(T, t_1, .5); glow(c, 540, 1120, 300, .55 * fade + .1);
-    FR.forEach(([x, sd, sh], i) => { c.save(); c.globalAlpha = i === 2 ? 1 : 1 - .75 * fade; person(c, x, 1300, .7, { seed: sd, shirt: sh, ...idle(T, i), look: i < 2 ? 1 : i > 2 ? -1 : 0, mouth: i === 2 ? 'smile' : (T > t_1 ? 'flat' : 'grin'),
-      jump: T < t_1 ? Math.max(0, Math.sin(T * 5 + i)) * 12 : 0, armR: [1.5, .9], prop: (cc, hL, hR) => phone(cc, hR[0] + 10, hR[1] - 60, .45, false) }); c.restore(); });
+    const fade = pr(T, t_1, .5);
+    const drawF = i => { const [x, sd, sh] = FR[i]; person(c, x, 1300, .7, { seed: sd, shirt: sh, ...idle(T, i), look: i < 2 ? 1 : i > 2 ? -1 : 0, mouth: i === 2 ? 'smile' : (T > t_1 ? 'flat' : 'grin'),
+      jump: T < t_1 ? Math.max(0, Math.sin(T * 5 + i)) * 12 : 0, armR: [1.5, .9], prop: (cc, hL, hR) => phone(cc, hR[0] + 10, hR[1] - 60, .45, false) }); };
+    [0, 1, 3, 4].forEach(drawF); if (fade > 0) { c.save(); const vg = c.createLinearGradient(0, 860, 0, 1380), va = .7 * fade; vg.addColorStop(0, 'rgba(246,244,239,0)'); vg.addColorStop(.12, `rgba(246,244,239,${va})`); vg.addColorStop(.85, `rgba(246,244,239,${va})`); vg.addColorStop(1, 'rgba(246,244,239,0)'); c.fillStyle = vg; c.fillRect(-100, 860, 1280, 520); c.restore(); }
+    glow(c, 540, 1120, 300, .55 * fade + .1); drawF(2);
     if (T > t_i - .2) { pill(c, 'EL MÁS INTELIGENTE', 335, 760, { size: 40, f: 'ui', sc: pb(T, t_i - .2), col: C.goldL }); arrow(c, [335, 810], [335, 900], pr(T, t_i, .4), { col: C.gold, bend: 0, w: 7 });
       stamp(c, 'NO ES ÉL', 760, 800, T, t_i + .15, { size: 60, col: C.red, rot: .05 }); }
     pill(c, 'MISMO AÑO', 540, 420, { size: 40, f: 'ui', sc: pb(T, t_5 + .3) * (1 - pr(T, t_1 - .2, .2)) });

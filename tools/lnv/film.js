@@ -48,9 +48,9 @@ if (has('gancho')) { const s = 'gancho', t_b = As(s, 'Báfet'), t_3 = As(s, 'tre
     [[12, '−59 %', 0], [36, '−49 %', 1], [48, '−51 %', 2]].forEach(([i, lab, k]) => { const t0 = t_3 - .25 + k * .22, q = P[Math.min(i, P.length - 1)]; if (T < t0 || n <= i) return;
       pill(c, lab, q[0], q[1] + 80, { size: 50, f: 'ui', sc: pb(T, t0), col: '#FFB4A6' }); burst(c, q[0], q[1], T, t0 + .05, { R: 160, col: C.red, seed: 7050 + k }); });
     if (TK && T > t_37 - .1) { const q = P[24]; pill(c, '−37 %', q[0], q[1] + 80, { size: 50, f: 'ui', sc: pb(T, t_37), col: '#FFB4A6' }); burst(c, q[0], q[1], T, t_37 + .05, { R: 180, col: C.red });
-      card(c, 300, 1110, 330, 150, { sc: pb(T, t_25 - .1), band: C.red, seed: 7060, rot: -.03, draw: (cc) => { tx(cc, 'OCTUBRE 1987', 0, -36, { size: 26, f: 'ui', col: C.chalk }); tx(cc, 'EN 25 DÍAS', 0, 30, { size: 46, f: 'hand', col: C.red, sh: null }); } }); }
-    person(c, 880, 1345, .58, { seed: 5, shirt: YOU, ...idle(T), look: -1, mouth: T > t_3 ? 'o' : 'flat', brow: T > t_3 ? 1 : 0, sweat: T > t_n ? T : 0 });
-    if (T > t_n) stamp(c, 'LO QUE NADIE TE MUESTRA', 520, 1230, T, t_n + .05, { size: 54, col: C.red, rot: -.04 });
+      card(c, 760, 1090, 330, 150, { sc: pb(T, t_25 - .1), band: C.red, seed: 7060, rot: -.03, draw: (cc) => { tx(cc, 'OCTUBRE 1987', 0, -36, { size: 26, f: 'ui', col: C.chalk }); tx(cc, 'EN 25 DÍAS', 0, 30, { size: 46, f: 'hand', col: C.red, sh: null }); } }); }
+    person(c, 140, 1345, .58, { seed: 5, shirt: YOU, ...idle(T), look: 1, mouth: T > t_3 ? 'o' : 'flat', brow: T > t_3 ? 1 : 0, sweat: T > t_n ? T : 0 });
+    if (T > t_n) stamp(c, 'LO QUE NADIE TE MUESTRA', 600, 1262, T, t_n + .05, { size: 48, col: C.red, rot: -.04 });
     src(c, 'Forma ilustrativa · cifras: carta de Berkshire Hathaway a los accionistas 2017, pág. 10', 1400);
   }); }
 

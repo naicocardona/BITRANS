@@ -4,8 +4,8 @@ Lady (9 dic. 2026): «Estas semanas no he operado porque el mercado no se ha jun
 
 | Archivo | Formato |
 |---|---|
-| `NAS100_EDGE_LAB_SEMANA16_TIKTOK.mp4` | 1080×1920 · 30 fps · −16 LUFS |
-| `NAS100_EDGE_LAB_SEMANA16_SHORTS.mp4` | 1080×1920 · 30 fps · −14 LUFS · edición propia |
+| `NAS100_EDGE_LAB_SEMANA16_TIKTOK.mp4` | 1080×1920 · 30 fps · −16 LUFS · 75,2 s · 18 MB |
+| `NAS100_EDGE_LAB_SEMANA16_SHORTS.mp4` | 1080×1920 · 30 fps · −14 LUFS · 42,9 s · 12 MB · edición propia |
 | `NAS100_EDGE_LAB_SEMANA16_PORTADA.jpg` | «0 TRADES» · «3 SEMANAS · LAS CONDICIONES NO SE JUNTARON» · «1.404 PTS PARA +0,5 %» · «REPORTE #16» |
 
 ## Datos usados
@@ -56,3 +56,8 @@ Contenido educativo · No es asesoría financiera · Operar implica riesgo de p�
 3. **Render**, desde `s16-tiktok/` y `s16-shorts/`:
    - `npx -y hyperframes@0.8.134 check`;
    - `npx -y hyperframes@0.9.64 render --fps 30 --output ...`.
+
+## Revisión antes de entregar
+- `hyperframes check` sin errores en las dos versiones; se corrigieron dos textos que se solapaban.
+- `qa_video`: sin cuadros negros, nada quieto más de 2 s y sin silencios.
+- Cifras verificadas contra Yahoo Finance, en la serie diaria y en las velas de 5 min.

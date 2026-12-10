@@ -31,7 +31,14 @@
   - Verificar con `tools/asr.py`.
   - Acortar pausas con `tools/tighten.py` (0,32). Nunca acelerar la voz.
   - Escribir los números en palabras para la voz y en cifras en pantalla.
-- **Formato:** vertical 1080×1920 a 30 fps. TikTok de 60–90 s y Shorts de 35–60 s; el Short es una edición propia, no un recorte.
+- **Formato:** vertical 1080×1920 a 30 fps.
+  - **UN SOLO VIDEO para TikTok y Shorts (decisión de Lady, 10 dic 2026, para ahorrar créditos, ~550 por video):** desde el video siguiente a «Lo que nadie ve» / «El que se queda», cada tema es un único video de **60–75 s** (YouTube acepta Shorts de hasta 3 min) con una sola voz de Juan (~900–1.100 créditos). `guiones.py` solo define TK y `voz/` solo lleva `tiktok_juan.mp3`; `hd_entrega.sh` entrega `TITAN_<NOMBRE>_TikTok_y_Shorts.mp4/.srt` + portada. PUBLICACION.md trae un texto para TikTok y otro para Shorts.
+  - **Como ahora es uno solo, tiene que quedar mejor editado (Lady):**
+    1. Antes de animar: hoja de escenas con un golpe visual cada 1–2 s y gancho fuerte en los 3 primeros segundos (cifra o pregunta en pantalla desde el cuadro 0).
+    2. `PREVIEW=1 bash tools/hd_entrega.sh …` → revisar la grilla de 24 cuadros. Hasta 3 rondas de corrección (ciclo de motion-reel) antes del render final.
+    3. En cada ronda revisar: nada tapa caras (sellos y tarjetas lejos de las cabezas), títulos sin chocar con «TITÁN HOLDING», ninguna tarjeta en blanco esperando la cifra, cierres nocturnos con movimiento y transiciones que no se repiten seguidas.
+    4. Duración: 60–75 s. Si el guion pasa de ~1.000 caracteres, recortar el texto, no acelerar la voz.
+  - Antes de esta decisión: TikTok de 60–90 s y Short propio de 35–60 s con su propia voz.
   - Titular desde el primer cuadro, sin intro de logo.
   - Subtítulos sincronizados de 3 palabras.
   - CTA y «Contenido educativo. No es una recomendación de inversión.»
@@ -95,7 +102,7 @@
     - `hd_render.cjs --grid 24` y `--cover` escriben en el 2.º argumento (salida), no en el que sigue a la bandera.
     - Plan ElevenLabs Creator desde el 17 nov 2026 (Lady). Un video diario (TikTok + Short) gasta ~1.500–1.800 créditos.
     - **Aprobado por Lady (17 nov 2026), desde el próximo video con personajes:** voces diseñadas desde cero para los personajes (frases cortas; Juan sigue de narrador; nunca imitar voces reales) y 2 tomas solo del gancho para escoger la mejor. Antes de generar, decirle los créditos exactos (`estimate_only`). Luego Lady compara la retención en TikTok.
-    - **Decisión de Lady (17 nov 2026):** los videos largos quedan en pausa hasta tener una buena cantidad de suscriptores (el de «100 dólares al mes» ya está hecho). Plan: 2 videos diarios (TikTok + Short). **Opción elegida:** el Short sigue con su propia voz; 2 tomas del gancho y voces de personajes solo en los videos donde suman (reflexiones, familia, noticias como GTA VI) ≈ 105.000 créditos/mes, ~16.000 de margen. Gasto real por video: 1.530–1.750 sin extras; ~2.050 con 2 tomas del gancho y personajes.
+    - **Decisión de Lady (17 nov 2026):** los videos largos quedan en pausa hasta tener una buena cantidad de suscriptores (el de «100 dólares al mes» ya está hecho). Plan: 2 videos diarios (TikTok + Short). **Opción elegida (reemplazada el 10 dic 2026 por el video único):** el Short sigue con su propia voz; 2 tomas del gancho y voces de personajes solo en los videos donde suman (reflexiones, familia, noticias como GTA VI) ≈ 105.000 créditos/mes, ~16.000 de margen. Gasto real por video: 1.530–1.750 sin extras; ~2.050 con 2 tomas del gancho y personajes.
     - **Presupuesto mensual (121.000 créditos):** mínimo 2 videos largos al mes (~10.000 créditos cada uno, ~10 min). Cuenta: 30 diarios × ~1.700 = ~51.000 · voces de personajes ~12.000 · tomas del gancho ~4.500 · 2 largos ~20.000 → ~88.000; quedan ~33.000 de margen. Efectos de sonido: se generan una vez y se guardan en `tools/` para reutilizarlos. Doblaje a otros idiomas: por ahora no.
   - **Reflexión con varios personajes (17 nov 2026):** Lady prefiere varios personajes del kit híbrido (como los videos de siempre) antes que una sola persona de cerca. Plantilla: `tools/env/film.js` (mesa familiar con burbujas, «tú» con camiseta dorada).
   - **Reflexiones y videos emotivos (12 nov 2026):** Lady rechazó la versión «escalera» (persona pequeña y lejana: «no me identifico»). Aprobó el estilo «escenas de cerca»: `tools/ref2/` (`paint.js` con `closeFace`, `backView`, manos, lluvia, grano; `film.js`; `build.sh`). Personaje A1: pelo corto y camiseta básica negra. Antes de animar, mostrar 3 imágenes fijas para aprobar.

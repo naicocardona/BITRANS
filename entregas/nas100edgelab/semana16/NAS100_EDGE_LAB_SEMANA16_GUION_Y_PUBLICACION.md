@@ -6,8 +6,8 @@ Lady (9 dic. 2026): «Estas semanas no he operado porque el mercado no se ha jun
 
 | Archivo | Formato |
 |---|---|
-| `NAS100_EDGE_LAB_SEMANA16_TIKTOK.mp4` | 1080×1920 · 30 fps · −16 LUFS · 82,6 s |
-| `NAS100_EDGE_LAB_SEMANA16_SHORTS.mp4` | 1080×1920 · 30 fps · −14 LUFS · 47,3 s · edición propia |
+| `NAS100_EDGE_LAB_SEMANA16_TIKTOK.mp4` | 1080×1920 · 30 fps · −16 LUFS · 82,6 s · 20,1 MB |
+| `NAS100_EDGE_LAB_SEMANA16_SHORTS.mp4` | 1080×1920 · 30 fps · −14 LUFS · 47,3 s · 12,8 MB · edición propia |
 | `NAS100_EDGE_LAB_SEMANA16_PORTADA.jpg` | «0 TRADES» · «3 SEMANAS · LAS CONDICIONES NO SE JUNTARON» · «1.800 PTS DE RECORRIDO» · «REPORTE #16» |
 
 ## Datos usados

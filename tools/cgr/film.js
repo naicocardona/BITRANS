@@ -118,7 +118,7 @@ if (has('decreto')) { const s = 'decreto', t_e = As(s, 'En enero,'), t_j = As(s,
     if (k2 > 0) { c.save(); c.translate(lerp(1400, 780, Math.min(1, k2)), 640); c.rotate(.05); newspaper(c, 0, 0, 440, 400, 0, { title: 'JULIO 2026', seed: 9502 }); c.restore();
       tag(c, 'CONSEJO DE ESTADO: SUSPENDIDO', 780, 880, { size: 26, bg: '#FFD3CB', sc: pb(T, t_s), rot: .03 }); }
     if (T > t_s) { ln(c, [[100, 420], [500, 760]], { w: 12, col: C.red, p: pr(T, t_s, .4), seed: 9510 }); }
-    if (T > t_h) { stamp(c, 'HOY LA PRIMA SIGUE', 540, 1060, T, t_h + .1, { size: 64, col: C.red, rot: -.04 }); burst(c, 540, 1060, T, t_h + .2, { R: 300, col: C.gold }); }
+    if (T > t_h) { stamp(c, 'HOY LA PRIMA SIGUE', 540, 1060, T, t_h + .1, { size: 54, col: C.red, rot: -.04 }); burst(c, 540, 1060, T, t_h + .2, { R: 300, col: C.gold }); }
     person(c, 220, 1345, .46, { seed: 31, shirt: SUIT, ...idle(T), look: 1, mouth: T > t_s ? 'smile' : 'o', brow: T > t_e && T < t_s ? 1 : 0 });
     person(c, 860, 1345, .46, { seed: 5, shirt: YOU, ...idle(T, 1), look: -1, mouth: T > t_s ? 'o' : 'smile', brow: T > t_s ? 1 : 0 });
     src(c, 'Decreto 0030 del 19 ene 2026 · Consejo de Estado, Sección Segunda, auto del 16 jul 2026 (suspensión provisional, no es fallo final)', 1430);
@@ -144,19 +144,39 @@ if (has('tu')) { const s = 'tu', t_c = As(s, 'Con el mínimo,'), t_a = As(s, 'm�
     src(c, '$55.118.317 ÷ $1.750.905 = 31,5 salarios mínimos (cálculo propio)', 1430);
   }); }
 
-// 7 · Cierre (noche): ¿debería ganar eso?
-if (has('cierre')) { const s = 'cierre', t_i = As(s, 'Ese sueldo'), t_q = As(s, 'Tú crees'), t_cm = As(s, 'Te leo'), t_cc = As(s, 'Contenido educativo.'), t_end = DD.words[DD.words.length - 1][2];
-  hit(t_i + .05, 12, 'stamp'); hit(t_q + .05, 12, 'stamp'); sfx(t_q + .6, 'ping'); sfx(t_q + 1.0, 'ping'); sfx(t_q + 1.4, 'ping'); sfx(t_end + .2, 'ping');
+// 7 · Cierre (noche) llevado a inversión (Lady, 14 dic 2026): lo que importa es qué haces con lo que te sobra
+if (has('cierre')) { const s = 'cierre', t_d = As(s, 'La diferencia'), t_sb = As(s, 'te sobra.'), t_c = As(s, 'Aunque sean'), t_co = As(s, 'constancia'), t_dv = As(s, 'diversificados,'), t_ti = As(s, 'el tiempo'),
+  t_q = As(s, 'cuánto apartas'), t_cm = As(s, 'Te leo'), t_cc = As(s, 'Contenido educativo.'), t_end = DD.words[DD.words.length - 1][2];
+  hit(t_d + .05, 12, 'stamp'); hit(t_sb + .1, 12, 'impact'); hit(t_c + .2, 10, 'ping'); hit(t_co + .1, 10, 'ping'); hit(t_dv + .2, 14, 'impact'); hit(t_ti + .1, 10, 'whoosh');
+  hit(t_q + .05, 12, 'stamp'); sfx(t_q + .6, 'ping'); sfx(t_q + 1.0, 'ping'); sfx(t_q + 1.4, 'ping'); sfx(t_end + .2, 'ping');
   scene(s, 'blot', (c, T, L) => {
     bg(c, T, { night: true }); camS(c, T, 540, 960, 1.0 + .015 * Math.sin(L * .9));
     for (let k = 0; k < 16; k++) { const x = (k * 197) % 1040 + 20, y = (k * 131) % 380 + 80, a = .35 + .55 * Math.abs(Math.sin(T * 2 + k)); c.save(); c.globalAlpha = a; c.fillStyle = C.gold; c.beginPath(); c.arc(x, y, 3, 0, TAU); c.fill(); c.restore(); }
-    if (T < t_q) { tx(c, 'SE PAGA CON', 540, 260, { size: 84, col: C.chalk, sh: C.goldD, clipP: pr(T, t_i - .3, .6, easeIO), max: 1000 }); tx(c, 'LOS IMPUESTOS DE TODOS', 540, 360, { size: 70, col: C.chalk, sh: C.goldD, clipP: pr(T, t_i, .6, easeIO), max: 1000 });
-      pill(c, '≈ $55 MILLONES AL MES', 540, 540, { size: 54, f: 'ui', sc: pb(T, Math.max(sec(s).t0 + .2, t_i - .2)) }); }
-    else { tx(c, '¿DEBERÍA', 540, 220, { size: 90, col: C.chalk, sh: C.goldD, clipP: pr(T, t_q - .2, .6, easeIO), max: 1000 }); tx(c, 'GANAR ESO?', 540, 320, { size: 90, col: C.chalk, sh: C.goldD, clipP: pr(T, t_q + .1, .6, easeIO), max: 1000 });
-      [['SÍ', t_q + .5, '#B8F0CF', 185], ['MENOS', t_q + .9, C.goldL, 540], ['NO', t_q + 1.3, '#FFD3CB', 895]].forEach(([w, t0, bgc, x], i) => { const k = pb(T, t0); if (k <= 0) return;
-        const on = T > t_q + 2 && Math.floor((T - t_q) * 1.5) % 3 === i, kp = k * (on ? 1.12 : 1); c.save(); c.translate(x, 560 + 10 * Math.sin(T * 2 + i)); c.scale(kp, kp); shp(c, R4(-140, -80, 280, 160), bgc, { sharp: true, w: on ? 8 : 5, lc: on ? C.gold : C.ink, seed: 9701 + i }); tx(c, w, 0, 4, { size: 54, f: 'ui', col: C.ink, max: 250 }); c.restore(); });
-      tag(c, 'TE LEO EN LOS COMENTARIOS', 540, 750, { size: 32, bg: C.gold, sc: pb(T, t_cm) }); }
-    [[230, C.navy2, 1, 21], [540, YOU, 0, 5], [850, C.lav, -1, 22]].forEach(([x, sh, lk, sd], i) => person(c, x, 1250, .55, { seed: sd, shirt: sh, ...idle(T, i), look: lk, mouth: T > t_q ? 'smile' : 'o', armR: i === 1 && T > t_q ? [2.6, .5] : undefined }));
+    if (T < t_q) {
+      tx(c, 'NO ES SOLO CUÁNTO GANAS', 540, 210, { size: 66, col: C.chalk, sh: C.goldD, clipP: pr(T, sec(s).t0 - .2, .6, easeIO), max: 1000 });
+      tx(c, 'ES QUÉ HACES CON LO QUE TE SOBRA', 540, 300, { size: 50, col: C.gold, sh: null, clipP: pr(T, Math.min(t_sb - .6, sec(s).t0 + .8), .6, easeIO), max: 1000 });
+      // frasco que recibe $100.000 cada mes y una gráfica que sube con el tiempo
+      const kj = pb(T, sec(s).t0 + .2); if (kj > 0) { c.save(); c.translate(300, 760); c.scale(kj, kj);
+        shp(c, [[-130, -170], [130, -170], [145, 160], [-145, 160]], '#EEF3F8', { w: 6, lc: C.ink, seed: 9801 }); shp(c, R4(-100, -215, 200, 50), C.goldD, { sharp: true, w: 5, lc: C.ink, seed: 9802 });
+        const n = Math.min(12, Math.floor(Math.max(0, T - t_c) * 1.6)); for (let m = 0; m < n; m++) coin(c, -80 + (m % 4) * 54, 128 - Math.floor(m / 4) * 48, 24);
+        if (T > t_c) { const ph = ((T - t_c) * 1.6) % 1; coin(c, 0, -330 + ph * 260, 24 * (1 - ph * .2)); }
+        c.restore(); }
+      if (T > t_c) pill(c, '$100.000 AL MES', 300, 455, { size: 40, f: 'ui', sc: pb(T, t_c + .1) });
+      if (T > t_co) tag(c, 'CON CONSTANCIA', 300, 990, { size: 30, bg: C.goldL, sc: pb(T, t_co) });
+      if (T > t_dv) { const kp = pb(T, t_dv); c.save(); c.translate(780, 640); c.scale(kp, kp); const cols = [C.gold, C.lav, '#B8F0CF', '#FFD3CB']; let a0 = -Math.PI / 2 + T * .4;
+        [.3, .25, .25, .2].forEach((f, q) => { c.save(); c.fillStyle = cols[q]; c.strokeStyle = C.ink; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 130, a0, a0 + f * TAU); c.closePath(); c.fill(); c.stroke(); c.restore(); a0 += f * TAU; });
+        c.restore(); tag(c, 'DIVERSIFICADO', 780, 820, { size: 30, bg: C.lav, sc: kp }); }
+      if (T > t_ti) { const kt = pr(T, t_ti, 1.2, easeIO); const pts = []; for (let q = 0; q <= 20; q++) { const u = q / 20; pts.push([620 + 340 * u, 1080 - 150 * Math.pow(u, 1.8)]); }
+        ln(c, [[620, 1090], [970, 1090]], { w: 4, col: C.chalk, straight: true, seed: 9810 }); ln(c, pts, { w: 8, col: C.gold, p: kt, seed: 9811 });
+        tag(c, 'EL TIEMPO A TU FAVOR', 790, 1140, { size: 26, bg: C.goldL, sc: pb(T, t_ti + .3) }); }
+    } else {
+      tx(c, '¿CUÁNTO APARTAS', 540, 220, { size: 86, col: C.chalk, sh: C.goldD, clipP: pr(T, t_q - .2, .6, easeIO), max: 1000 }); tx(c, 'CADA MES PARA INVERTIR?', 540, 320, { size: 66, col: C.chalk, sh: C.goldD, clipP: pr(T, t_q + .1, .6, easeIO), max: 1000 });
+      [['$0', t_q + .5, '#FFD3CB', 185], ['ALGO', t_q + .9, C.goldL, 540], ['CADA MES', t_q + 1.3, '#B8F0CF', 895]].forEach(([w, t0, bgc, x], i) => { const k = pb(T, t0); if (k <= 0) return;
+        const on = T > t_q + 2 && Math.floor((T - t_q) * 1.5) % 3 === i, kp = k * (on ? 1.12 : 1); c.save(); c.translate(x, 560 + 10 * Math.sin(T * 2 + i)); c.scale(kp, kp); shp(c, R4(-145, -80, 290, 160), bgc, { sharp: true, w: on ? 8 : 5, lc: on ? C.gold : C.ink, seed: 9701 + i }); tx(c, w, 0, 4, { size: 50, f: 'ui', col: C.ink, max: 260 }); c.restore(); });
+      tag(c, 'TE LEO EN LOS COMENTARIOS', 540, 750, { size: 32, bg: C.gold, sc: pb(T, t_cm) });
+      [[230, C.navy2, 1, 21], [540, YOU, 0, 5], [850, C.lav, -1, 22]].forEach(([x, sh, lk, sd], i) => person(c, x, 1250, .55, { seed: sd, shirt: sh, ...idle(T, i), look: lk, mouth: 'smile', armR: i === 1 ? [2.6, .5] : undefined }));
+    }
+    if (T < t_q) person(c, 540, 1345, .5, { seed: 5, shirt: YOU, ...idle(T), look: 0, mouth: T > t_ti ? 'smile' : 'flat', armR: T > t_ti ? [2.6, .5] : undefined });
     const ke = pr(T, Math.max(t_cc, t_end - 1.5), .5); if (ke > 0) tx(c, 'Contenido educativo. No es una recomendación de inversión.', 540, 1460, { size: 30, f: 'ui', col: C.chalk, al: ke, max: 980 });
     tx(c, 'TITÁN HOLDING', 540, 1530, { size: 40, col: C.gold, sh: null, al: pr(T, t_end - .5, .5) });
   }, true); }

@@ -1,15 +1,15 @@
 # ¿Cuánto gana un congresista? · video único TikTok + Shorts (14 dic 2026)
 
 Nace del comentario de Glenis («los senadores cuánto ganan») en «¿Cuánto te queda del mínimo?».
-Duración 69,4 s · −14,0 LUFS · sincronía 0,92 · QA limpio · 506 créditos.
+Duración 79,8 s · −14,0 LUFS · sincronía 0,88 · QA limpio · 506 + 162 créditos (cierre cambiado a inversión, pedido de Lady).
 
 ## TikTok
-Un congresista gana en UN DÍA más que tú en un mes con el mínimo 👀 Hicimos la cuenta con las cifras de 2026: sueldo básico, gastos de representación y una prima especial que el Gobierno quiso quitar… y que hoy sigue. ¿Tú crees que un congresista debería ganar eso? Te leo 👇
-#congreso #salariominimo #colombia #finanzaspersonales #plata #titanholding
+Un congresista gana en UN DÍA más que tú en un mes con el mínimo 👀 Hicimos la cuenta con las cifras de 2026: sueldo básico, gastos de representación y una prima especial que el Gobierno quiso quitar… y que hoy sigue. Pero la diferencia no es solo cuánto ganas: es qué haces con lo que te sobra 💡 ¿Tú cuánto apartas cada mes para invertir? Te leo 👇
+#congreso #salariominimo #invertir #finanzaspersonales #colombia #titanholding
 
 ## YouTube Shorts
 Título: ¿Cuánto gana un congresista en Colombia? La cuenta en salarios mínimos
-Descripción: Asignación 2026 de un congresista (≈ $55 millones al mes) frente al mínimo de $1.750.905. Fuentes: Decreto 0303 de 2026 (reajuste 7 %), Decreto 2170 de 2013 (prima especial), Decreto 0030 de 2026 y auto del Consejo de Estado del 16 jul 2026 (suspensión provisional), Decreto 0159 de 2026 (mínimo). Contenido educativo. No es una recomendación de inversión.
+Descripción: Asignación 2026 de un congresista (≈ $55 millones al mes) frente al mínimo de $1.750.905, y por qué lo que importa es qué haces con lo que te sobra. Fuentes: Decreto 0303 de 2026 (reajuste 7 %), Decreto 2170 de 2013 (prima especial), Decreto 0030 de 2026 y auto del Consejo de Estado del 16 jul 2026 (suspensión provisional), Decreto 0159 de 2026 (mínimo). Contenido educativo. No es una recomendación de inversión.
 #Shorts #congreso #salariominimo #colombia
 
 ## Comentario fijado sugerido

@@ -1,4 +1,4 @@
-# NAS100 EDGE LAB · REPORTE #16 (30 nov – 9 dic 2026) · TRES semanas seguidas SIN trades («las condiciones no se juntaron») · TikTok y Shorts 1080×1920
+# NAS100 EDGE LAB · REPORTE #16 (30 nov – 11 dic 2026, actualizado el 14 dic) · TRES semanas seguidas SIN trades («las condiciones no se juntaron») · TikTok y Shorts 1080×1920
 # Sin capturas de trades (no hubo operaciones): gráficos propios del Nasdaq 100 (índice, referencia del NAS100) con datos de Yahoo Finance. Nunca dinero ni lotes.
 import os, sys, json, shutil
 import numpy as np, soundfile as sf, datetime as dt
@@ -9,12 +9,12 @@ sys.path.insert(0, f"{H}/s16"); from script import TK, SH
 RED, TQ, VI, GR, AM = "#FF6474", "#3FD0C9", "#A779F2", "#64E087", "#FFB020"
 DAT = f"{H}/../entregas/nas100edgelab/semana16/datos"
 # ---------- datos: velas de 5 min del 30 nov al 9 dic (hora de Nueva York) ----------
-d = json.load(open(f"{DAT}/NDX_1mo_5m.json"))["chart"]["result"][0]; q = d["indicators"]["quote"][0]
+d = json.load(open(f"{DAT}/NDX_1mo_5m_hasta14dic.json"))["chart"]["result"][0]; q = d["indicators"]["quote"][0]
 ALL = [((dt.datetime.fromtimestamp(t, dt.UTC) - dt.timedelta(hours=5)), c, l, h) for t, c, l, h in zip(d["timestamp"], q["close"], q["low"], q["high"]) if c]
-DAYS = [dt.date(2026, 11, 30), dt.date(2026, 12, 1), dt.date(2026, 12, 2), dt.date(2026, 12, 3), dt.date(2026, 12, 4), dt.date(2026, 12, 7), dt.date(2026, 12, 8), dt.date(2026, 12, 9)]
-LAB = ["LUN 30", "MAR 1", "MIÉ 2", "JUE 3", "VIE 4", "LUN 7", "MAR 8", "MIÉ 9"]
+DAYS = [dt.date(2026, 11, 30), dt.date(2026, 12, 1), dt.date(2026, 12, 2), dt.date(2026, 12, 3), dt.date(2026, 12, 4), dt.date(2026, 12, 7), dt.date(2026, 12, 8), dt.date(2026, 12, 9), dt.date(2026, 12, 10), dt.date(2026, 12, 11)]
+LAB = ["LUN 30", "MAR 1", "MIÉ 2", "JUE 3", "VIE 4", "LUN 7", "MAR 8", "MIÉ 9", "JUE 10", "VIE 11"]
 # cifras diarias oficiales (Yahoo, serie diaria): ver entregas/nas100edgelab/semana16/datos/NDX_3m.json
-PREV, HI, LO, LAST = 26726.39, 27747.08, 26342.65, 26852.44
+PREV, HI, LO, LAST = 26726.39, 27747.08, 25946.64, 26312.85   # serie diaria: NDX_1mo_1d_hasta14dic.json
 def series(days):
     rows = [r for r in ALL if r[0].date() in days]; xs, k, last = [], 0, None; seps = {}
     for r in rows:
@@ -46,7 +46,7 @@ def chart_svg(w, h, y0, y1, ids, days=DAYS, hiDay=None, pad=(100, 20, 30, 50), f
     g += f'<path id="{ids}L" d="{path}" fill="none" stroke="{VI}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'
     return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="position:absolute;left:0;top:0;overflow:visible">{g}</svg>', (px(xs[ih]), py(rows[ih][3])), (px(xs[il]), py(rows[il][2]))
 def fed_svg(w, h, y0=26300, y1=26950, pad=(100, 20, 30, 50)):
-    L, R_, T_, B = pad; wr = [r for r in ALL if r[0].date() == DAYS[-1]]; n = len(wr)
+    L, R_, T_, B = pad; wr = [r for r in ALL if r[0].date() == dt.date(2026, 12, 9)]; n = len(wr)
     px = lambda i: L + (w - L - R_) * i / (n - 1); py = lambda v: T_ + (h - T_ - B) * (1 - (v - y0) / (y1 - y0))
     i0 = next(i for i, r in enumerate(wr) if r[0].hour == 13 and r[0].minute == 55)
     il = min(range(i0, n), key=lambda i: wr[i][2])
@@ -75,24 +75,24 @@ JS = JSH + open(f"{H}/s16.js").read()
 
 def body(V, DUR, caps):
     tk = V == "tiktok"
-    ch = ["GANCHO", "SEMANA PASADA", "ESTA SEMANA", "DÍA DE LA FED", "BALANCE", "APRENDIZAJE 1", "APRENDIZAJE 2", "APRENDIZAJE 3", "CIERRE"]
+    ch = ["GANCHO", "HACE 2 SEMANAS", "SEMANA PASADA", "LA FED", "BALANCE", "APRENDIZAJE 1", "APRENDIZAJE 2", "APRENDIZAJE 3", "CIERRE"]
     k = [10]
     def TI(): k[0] += 1; return k[0]
     C = lambda i, inner: f'<div id="{i}" class="clip scene fx" data-start="0" data-duration="{DUR}" data-track-index="{TI()}">{inner}</div>'
     imgs = "".join(f'<img id="av_{p}" class="pose" src="assets/avatar/{p}.webp" alt="" />' for p in POSES)
     imgs += "".join(f'<img id="av_{p}" class="ov" src="assets/avatar/{p}.webp" alt="" />' for p in OVER)
     imgs += "".join(f'<img id="gl_{p}" class="gl" src="assets/avatar/gl_{p}.webp" alt="" />' for p in GLOW)
-    sv1, _, _ = chart_svg(900, 330, 26200, 27900, "g", fs=17)
+    sv1, _, _ = chart_svg(900, 330, 25800, 27900, "g", fs=15)
     sG = C("sG", f'''<div class="clipH fx" id="g_1"><span style="color:{RED}">0 TRADES</span></div>
 <div class="tag3 fx" id="g_2" style="left:0;top:112px;color:{AM};border-color:{AM}">3 SEMANAS · LAS CONDICIONES NO SE JUNTARON</div>
 <div class="panel fx" id="gP" style="top:200px;height:330px">{sv1}<div class="pnote">Nasdaq 100 · Yahoo Finance</div></div>
 <div class="big fx" id="g_3" style="left:110px;top:560px;font-size:44px;color:{VI};border-color:{VI}">DESDE EL REPORTE #15…</div>''')
     sv2, (hx, hy), _ = chart_svg(900, 470, 26600, 27900, "a", days=DAYS[:5], hiDay=[(DAYS[4], RED)])
-    sA = C("sA", f'''<div class="dpill fx" id="a_d" style="border-color:rgba(167,121,242,.7)">SEMANA PASADA · 30 NOV – 4 DIC</div>
+    sA = C("sA", f'''<div class="dpill fx" id="a_d" style="border-color:rgba(167,121,242,.7)">HACE 2 SEMANAS · 30 NOV – 4 DIC</div>
 <div class="panel fx" id="aP" style="top:80px;height:470px">{sv2}<div class="pnote" style="top:auto;bottom:60px">Cada 5 min · Yahoo Finance</div></div>
 <div class="tag3 fx" id="a_h" style="left:{max(0, hx - 330):.0f}px;top:{80 + hy - 70:.0f}px;font-size:26px;color:{GR};border-color:{GR}">JUE 3 · MÁX. 27.747</div>
 <div class="big fx" id="a_p" style="left:0;top:575px;font-size:56px;color:{RED};border-color:{RED}">VIERNES 4: −2,6 %</div>''')
-    sA2 = C("sA2", f'''<div class="ttl"><div class="n">ESTA SEMANA</div><div class="h" style="font-size:50px">SUBE, BAJA…<br/>Y NO ARRANCA</div></div>
+    sA2 = C("sA2", f'''<div class="ttl"><div class="n">SEMANA PASADA</div><div class="h" style="font-size:50px">SUBE, BAJA…<br/>Y NO ARRANCA</div></div>
 <div class="day fx" id="d_1" style="left:0;top:170px;border-color:{RED}"><div class="a" style="color:{RED}">LUN 7</div><div class="b">−1,6 %</div><div class="c">Cierre 26.454,18</div></div>
 <div class="day fx" id="d_2" style="left:470px;top:170px;border-color:{GR}"><div class="a" style="color:{GR}">MAR 8</div><div class="b">+0,9 %</div><div class="c">Cierre 26.691,38</div></div>
 <div class="note fx" id="d_n" style="left:0;top:540px;width:900px;font-size:24px;text-align:center">Nasdaq 100 · Yahoo Finance</div>''') if tk else ""
@@ -102,12 +102,16 @@ def body(V, DUR, caps):
 <div class="tag3 fx" id="b_l" style="left:0;top:560px;font-size:28px;color:{RED};border-color:{RED}">−{p0 - pl:.0f} PTS EN 85 MIN</div>
 <div class="tag3 fx" id="b_c" style="left:430px;top:560px;font-size:28px;color:{GR};border-color:{GR}">+{pc - pl:.0f} PTS EN 40 MIN</div>
 <div class="big fx" id="b_r" style="left:190px;top:620px;font-size:36px;color:{GR};border-color:{GR}">CIERRE: +0,6 % EN EL DÍA</div>''')
-    sT = C("sT", f'''<div class="kpi fx" id="tK" style="top:20px;font-size:40px;color:#C9CBD6">NASDAQ 100 · 30 NOV – 9 DIC</div>
-<div class="kpi fx" id="tR" style="top:85px;font-size:36px;color:{AM}">RECORRIDO: 1.404 PTS</div>
-<div class="kpi fx" id="tN" style="top:140px;font-size:170px;color:var(--g);text-shadow:0 0 60px rgba(100,224,135,.5)">+0,5 %</div>
-<div class="kpi fx" id="tS" style="top:345px;font-size:26px;color:var(--mu)">26.726,39 (vie 27 nov) → 26.852,44 (mié 9 dic)</div>
+    sB2 = C("sB2", f'''<div class="dpill fx" id="e_d" style="border-color:rgba(255,100,116,.8)">DESPUÉS DE LA FED</div>
+<div class="day fx" id="e_1" style="left:{0 if tk else 235}px;top:170px;border-color:{RED}"><div class="a" style="color:{RED}">JUE 10</div><div class="b">−3,2 %</div><div class="c">Cierre 25.980,12</div></div>
+''' + (f'''<div class="day fx" id="e_2" style="left:470px;top:170px;border-color:{GR}"><div class="a" style="color:{GR}">VIE 11</div><div class="b">+1,3 %</div><div class="c">Cierre 26.312,85</div></div>
+''' if tk else "") + '''<div class="note fx" id="e_n" style="left:0;top:540px;width:900px;font-size:24px;text-align:center">Nasdaq 100 · Yahoo Finance · serie diaria</div>''')
+    sT = C("sT", f'''<div class="kpi fx" id="tK" style="top:20px;font-size:40px;color:#C9CBD6">NASDAQ 100 · 30 NOV – 11 DIC</div>
+<div class="kpi fx" id="tR" style="top:85px;font-size:36px;color:{AM}">RECORRIDO: 1.800 PTS</div>
+<div class="kpi fx" id="tN" style="top:140px;font-size:170px;color:{RED};text-shadow:0 0 60px rgba(255,100,116,.5)">−1,5 %</div>
+<div class="kpi fx" id="tS" style="top:345px;font-size:26px;color:var(--mu)">26.726,39 (vie 27 nov) → 26.312,85 (vie 11 dic)</div>
 <div class="big fx" id="tZ" style="left:115px;top:420px;font-size:50px;color:{RED};border-color:{RED}">0 TRADES EN LA BITÁCORA</div>
-<div class="kpi fx" id="tU" style="top:550px;font-size:26px;color:{VI}">Máx. 27.747,08 (jue 3) · mín. 26.342,65 (lun 7)</div>''')
+<div class="kpi fx" id="tU" style="top:550px;font-size:26px;color:{VI}">Máx. 27.747,08 (jue 3) · mín. 25.946,64 (jue 10)</div>''')
     sC1 = C("sC1", f'''<div class="ttl"><div class="n">APRENDIZAJE 1</div><div class="h" style="font-size:52px">SIN CONDICIONES,<br/>NO HAY TRADE</div></div>
 <div class="kpi fx" id="l1a" style="top:230px;font-size:120px;color:#F4F5F9">ESPERAR</div>
 <div class="stampV fx" id="l1s" style="left:110px;top:430px">TAMBIÉN ES DECIDIR</div>''')
@@ -130,11 +134,11 @@ def body(V, DUR, caps):
 <div id="grid"></div>
 <div id="hdr" class="clip" data-start="0" data-duration="{DUR}" data-track-index="2">
   <div class="lg" data-layout-allow-overflow><img src="assets/img/logo.png" alt="" /></div>
-  <div class="hl"><span class="nm">NAS100 EDGE LAB</span><span class="tr">REPORTE #16 · 30 NOV – 9 DIC 2026</span></div>
+  <div class="hl"><span class="nm">NAS100 EDGE LAB</span><span class="tr">REPORTE #16 · 30 NOV – 11 DIC 2026</span></div>
   <div id="chs">{chs}</div>
 </div>
 <div id="pbw" class="clip" data-start="0" data-duration="{DUR}" data-track-index="3"><div id="pb"></div></div>
-{sG}{sA}{sA2}{sB}{sT}{sC1}{sC2}{sC3}
+{sG}{sA}{sA2}{sB}{sB2}{sT}{sC1}{sC2}{sC3}
 {sEnd}
 <div id="caps" class="clip" data-start="0" data-duration="{DUR}" data-track-index="{TI()}">{cps}</div>
 <div id="av" class="clip" data-layout-allow-overflow data-start="0" data-duration="{DUR}" data-track-index="{TI()}"><div id="avGlow"></div><div id="avIn">{imgs}</div></div>

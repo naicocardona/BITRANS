@@ -10,6 +10,7 @@ for v, var, lufs in [("tiktok", "s16t", -16), ("shorts", "s16s", -14)]:
     a = "a1" if TK else "s2"; ev += [[m(a, .36), "ping"], [m(a, .7), "stamp"], [m(a, .7) + 0.1, "impact"]]
     if TK: ev += [[m("a2", .4), "impact"], [f_("a2") - 0.6, "ping"]]
     b1, b2 = ("b1", "b2") if TK else ("s3", "s3b"); ev += [[m(b1, .4), "ping"], [m(b1, .82), "impact"], [m(b2, .45), "ping"], [m(b2, .7) if TK else f_(b2) - 0.3, "stamp"]]
+    b3 = "b3" if TK else "s3c"; ev += [[s_(b3) - 0.3, "whoosh"], [m(b3, .45), "impact"], [m(b3, .45) + 0.05, "stamp"]] + ([[f_(b3) - 0.5, "ping"]] if TK else [])
     t = "t1" if TK else "s5"; ev += [[m(t, .3), "ping"], [m(t, .5), "impact"], [m(t, .8 if TK else .72), "stamp"]]
     l1 = "l1" if TK else "s6"; ev.append([m(l1, .72), "stamp"])
     if TK: ev.append([f_("l2") - 1.4, "stamp"])

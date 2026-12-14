@@ -42,11 +42,17 @@ draw("#fC", B2[0], Math.max(0.8, (B2[1] - B2[0]) * 0.45)); pose("satisfecho", B2
 pop("#b_c", mid(B2, 0.45), 0.5); neon("#64E087", mid(B2, 0.45));
 stamp("#b_r", TK ? mid(B2, 0.7) : B2[1] - 0.3); shake("#sB", (TK ? mid(B2, 0.7) : B2[1] - 0.3) + 0.15, 9);
 
-// 5 · BALANCE: +0,5 % con 1.404 pts de recorrido · 0 trades
+// 4b · DESPUÉS DE LA FED: jueves −3,2 % (y viernes +1,3 % en TikTok)
+const B3 = ph(P("b3", "s3c")); swap("#sB2", B3[0], "slide"); pose("explica", B3[0] + 0.1);
+stamp("#e_d", B3[0] + 0.05); pop("#e_1", B3[0] + 0.3, 0.6); punch("#e_1 .b", mid(B3, 0.45), 1.15); shake("#sB2", mid(B3, 0.45) + 0.1, 10); flash(mid(B3, 0.45), 0.3); neon("#FF6474", mid(B3, 0.45));
+if (TK) { pop("#e_2", mid(B3, 0.65), 0.6); punch("#e_2 .b", B3[1] - 0.5, 1.15); neon("#64E087", B3[1] - 0.5); }
+inn("#e_n", B3[1] - 0.4, { y: 8 });
+
+// 5 · BALANCE: −1,5 % con 1.800 pts de recorrido · 0 trades
 const T0 = ph(P("t1", "s5")); chapter(4, T0[0] - 0.2); swap("#sT", T0[0], "zoom"); pose("explica", T0[0] + 0.1);
 inn("#tK", T0[0] + 0.05, { y: -10 }); pop("#tR", T0[0] + 0.5, 0.5); punch("#tR", mid(T0, 0.3), 1.12); neon("#FFB020", mid(T0, 0.3));
 tl.fromTo("#tN", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, mid(T0, 0.45));
-punch("#tN", mid(T0, 0.5), 1.15); flash(mid(T0, 0.5), 0.3); neon("#64E087", mid(T0, 0.5)); inn("#tS", mid(T0, 0.55), { y: 8 }); inn("#tU", mid(T0, 0.6), { y: 8 });
+punch("#tN", mid(T0, 0.5), 1.15); flash(mid(T0, 0.5), 0.3); neon("#FF6474", mid(T0, 0.5)); inn("#tS", mid(T0, 0.55), { y: 8 }); inn("#tU", mid(T0, 0.6), { y: 8 });
 stamp("#tZ", mid(T0, TK ? 0.8 : 0.72)); shake("#sT", mid(T0, TK ? 0.8 : 0.72) + 0.15, 10); neon("#FF6474", mid(T0, TK ? 0.8 : 0.72));
 pose("pensativo", T0[1] - 0.6);
 

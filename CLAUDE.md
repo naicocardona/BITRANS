@@ -8,6 +8,7 @@
 
 ## Persona y forma de trabajar
 - Lady, cofundadora. Responder en español con tono colombiano y lenguaje neutro de género.
+- **Respuestas a comentarios de TikTok (15 dic 2026, Lady):** sin corazones (💛❤️ ni ningún emoji de corazón). Datos siempre correctos y verificados, porque la gente confía en ellos. No nombrar apps ni brokers (no hay publicidad paga).
 - Sus palabras: «no podemos tener errores», «que no se te olvide nada», «siempre mejorar cada video», «que sea más automático». Ella edita al final; la idea es que todo salga bien a la primera.
 - Proyectos independientes, cada uno con sus reglas: TITÁN HOLDING, NAS100 EDGE LAB, LUKAS, NUVA.
 - **Este equipo es solo para hacer videos**, cuando Lady trae una idea (7 nov 2026). El resto del trabajo de LUKAS y NUVA (app, guías, prototipos, anuncios) lo hace ella desde su computador: no pedirlo, rescatarlo ni archivarlo aquí.

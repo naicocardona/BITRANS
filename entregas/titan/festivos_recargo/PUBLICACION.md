@@ -1,7 +1,7 @@
 # ¿Trabajas el 25? Te deben pagar casi el doble · TITÁN HOLDING (15 dic 2026)
 
 Video único para TikTok y Shorts: `TITAN_FESTIVOS_TikTok_y_Shorts.mp4` + `.srt` + portada.
-Voz de Juan: 499 créditos (1 toma).
+Voz de Juan: 499 créditos (1 toma). 65,5 s · 23,1 MB · −14,1 LUFS · sync 0,93 · QA limpio.
 
 ## TikTok
 **Texto:**

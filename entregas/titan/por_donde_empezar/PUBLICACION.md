@@ -1,7 +1,7 @@
 # ¿Y si no te sobra nada? Por dónde empezar · TITÁN HOLDING (15 dic 2026, para publicar el 16)
 
 Video único para TikTok y Shorts: `TITAN_POR_DONDE_EMPEZAR_TikTok_y_Shorts.mp4` + `.srt` + portada.
-Voz de Juan: 466 créditos (1 toma). Nace del comentario de JuanG97 en «Congresistas». Sin marcas de apps (Lady, 15 dic).
+Voz de Juan: 466 créditos (1 toma). 65,6 s · 20,3 MB · −14,0 LUFS · sync 0,94 · QA limpio. Nace del comentario de JuanG97 en «Congresistas». Sin marcas de apps (Lady, 15 dic).
 
 ## TikTok
 **Texto:**

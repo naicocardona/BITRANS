@@ -8,6 +8,7 @@
 
 ## Persona y forma de trabajar
 - Lady, cofundadora. Responder en español con tono colombiano y lenguaje neutro de género.
+- **Cantidad de videos (20 dic 2026, Lady):** de lunes a sábado, 2 videos diarios; los domingos, solo 1.
 - **Respuestas a comentarios de TikTok (15 dic 2026, Lady):** sin corazones (💛❤️ ni ningún emoji de corazón). Datos siempre correctos y verificados, porque la gente confía en ellos. No nombrar apps ni brokers (no hay publicidad paga).
 - Sus palabras: «no podemos tener errores», «que no se te olvide nada», «siempre mejorar cada video», «que sea más automático». Ella edita al final; la idea es que todo salga bien a la primera.
 - Proyectos independientes, cada uno con sus reglas: TITÁN HOLDING, NAS100 EDGE LAB, LUKAS, NUVA.

@@ -1,0 +1,26 @@
+{
+  "_instrucciones": "Llena estos valores con el brief de la campaña de QuantyClips. Lo que diga el brief manda sobre estos valores por defecto.",
+  "nombre_campana": "CAMBIAR_NOMBRE_CAMPANA",
+  "ancho": 1080,
+  "alto": 1920,
+  "fps": 30,
+  "duracion_min_s": 20,
+  "duracion_max_s": 60,
+  "clips_por_video": 5,
+  "idioma": "es",
+  "reencuadre": "auto",
+  "_reencuadre_opciones": "auto = recorte centrado si el video es horizontal y se ve bien; 'fondo' = video completo al centro con fondo desenfocado; 'centro' = recorte centrado siempre",
+  "subtitulos": true,
+  "palabras_por_linea": 3,
+  "texto_fijo_arriba": "",
+  "_texto_fijo_arriba": "Ej.: '@cuenta_del_creador' si el brief pide dar crédito en pantalla. Vacío = nada.",
+  "lufs": -14,
+  "hashtags_obligatorios": ["#CAMBIAR"],
+  "mencion_obligatoria": "@CAMBIAR",
+  "prohibido": [
+    "música con derechos de autor agregada por nosotros",
+    "marcas de agua de otras apps",
+    "cambiar el sentido de lo que dice la persona",
+    "contenido que no venga de la carpeta o enlace oficial de la campaña"
+  ]
+}

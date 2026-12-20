@@ -8,6 +8,7 @@
 
 ## Persona y forma de trabajar
 - Lady, cofundadora. Responder en español con tono colombiano y lenguaje neutro de género.
+- **No repetir temas (20 dic 2026, Lady):** antes de proponer ideas, revisar `entregas/titan/CATALOGO_VIDEOS.md` y `entregas/titan/*/guiones.py`. Agregar cada video nuevo al catálogo al entregarlo.
 - **Cantidad de videos (20 dic 2026, Lady):** de lunes a sábado, 2 videos diarios; los domingos, solo 1.
 - **Respuestas a comentarios de TikTok (15 dic 2026, Lady):** sin corazones (💛❤️ ni ningún emoji de corazón). Datos siempre correctos y verificados, porque la gente confía en ellos. No nombrar apps ni brokers (no hay publicidad paga).
 - Sus palabras: «no podemos tener errores», «que no se te olvide nada», «siempre mejorar cada video», «que sea más automático». Ella edita al final; la idea es que todo salga bien a la primera.

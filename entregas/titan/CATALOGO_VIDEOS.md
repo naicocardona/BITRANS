@@ -1,4 +1,4 @@
-# TITÁN · Catálogo de videos ya hechos (actualizado 20 dic 2026)
+# TITÁN · Catálogo de videos ya hechos (actualizado 21 dic 2026)
 
 **Regla (Lady, 20 dic 2026):** antes de proponer un tema, revisar esta lista y `entregas/titan/*/guiones.py`. No repetir el tema, el gancho ni la cuenta principal. Si una idea toca un tema ya hecho, decirlo y proponer otro ángulo solo si de verdad es distinto.
 Al entregar cada video nuevo, agregarlo aquí.
@@ -42,10 +42,12 @@ Al entregar cada video nuevo, agregarlo aquí.
 - idea_invertir: solo 11 de cada 100 compras en la bolsa de Colombia son de personas
 - el_que_se_queda: 5 amigos empezaron a invertir y solo uno sigue
 - banco_quiebra: el seguro de Fogafín
+- regla_72: en cuántos años se duplica la plata (y la inflación al revés)
 - tus_amigos: estudio de 21.000 millones de amistades
 
 ## Plata del día a día (línea B)
 - tinto_diario: un tinto de $1.500 diario en 10 y 20 años
+- reto_52_semanas: el reto de ahorro de las 52 semanas ($1.378.000)
 - gota_a_gota, gota_gota_2: préstamos gota a gota
 - arrendar_vs_comprar: ¿arrendar es botar la plata?
 - tarjeta_cuotas, sin_tarjeta: compras a cuotas con tarjeta; no tener tarjeta

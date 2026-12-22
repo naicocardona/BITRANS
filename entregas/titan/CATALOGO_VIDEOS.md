@@ -1,4 +1,4 @@
-# TITÁN · Catálogo de videos ya hechos (actualizado 21 dic 2026)
+# TITÁN · Catálogo de videos ya hechos (actualizado 22 dic 2026)
 
 **Regla (Lady, 20 dic 2026):** antes de proponer un tema, revisar esta lista y `entregas/titan/*/guiones.py`. No repetir el tema, el gancho ni la cuenta principal. Si una idea toca un tema ya hecho, decirlo y proponer otro ángulo solo si de verdad es distinto.
 Al entregar cada video nuevo, agregarlo aquí.
@@ -22,6 +22,7 @@ Al entregar cada video nuevo, agregarlo aquí.
 - nasdaq_paquete, nasdaq_bajista: el Nasdaq cayó; −20 % intradía
 - semana_roja, caida_10dic, rebote_17dic, mejor_semana: semanas rojas, caídas y rebotes del S&P
 - fed_diciembre, fed_decidio: la Fed decide / decidió
+- banrep_sube: el Banco de la República subió la tasa a 12,5 % (18 dic 2026): deudas vs. CDT
 - btc_desplome: bitcoin −30 % en dos días
 - donde_rindio_2026: dónde rindió la plata en 2026 (bitcoin, oro, S&P…)
 - dolar_sube: el dólar subió casi 10 % en ocho días
@@ -42,6 +43,7 @@ Al entregar cada video nuevo, agregarlo aquí.
 - idea_invertir: solo 11 de cada 100 compras en la bolsa de Colombia son de personas
 - el_que_se_queda: 5 amigos empezaron a invertir y solo uno sigue
 - banco_quiebra: el seguro de Fogafín
+- pension_rinde: cuánto rindieron los fondos de pensiones moderados (Superfinanciera 2022–2026)
 - regla_72: en cuántos años se duplica la plata (y la inflación al revés)
 - tus_amigos: estudio de 21.000 millones de amistades
 

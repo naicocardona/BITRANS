@@ -1,4 +1,4 @@
-# TITÁN · Catálogo de videos ya hechos (actualizado 22 dic 2026)
+# TITÁN · Catálogo de videos ya hechos (actualizado 23 dic 2026)
 
 **Regla (Lady, 20 dic 2026):** antes de proponer un tema, revisar esta lista y `entregas/titan/*/guiones.py`. No repetir el tema, el gancho ni la cuenta principal. Si una idea toca un tema ya hecho, decirlo y proponer otro ángulo solo si de verdad es distinto.
 Al entregar cada video nuevo, agregarlo aquí.
@@ -22,6 +22,7 @@ Al entregar cada video nuevo, agregarlo aquí.
 - nasdaq_paquete, nasdaq_bajista: el Nasdaq cayó; −20 % intradía
 - semana_roja, caida_10dic, rebote_17dic, mejor_semana: semanas rojas, caídas y rebotes del S&P
 - fed_diciembre, fed_decidio: la Fed decide / decidió
+- nvidia_ley_chips: Nvidia −4,6 % por la ley de chips a China (22 dic 2026); $1 millón en una acción vs. S&P 500
 - banrep_sube: el Banco de la República subió la tasa a 12,5 % (18 dic 2026): deudas vs. CDT
 - btc_desplome: bitcoin −30 % en dos días
 - donde_rindio_2026: dónde rindió la plata en 2026 (bitcoin, oro, S&P…)
@@ -48,6 +49,7 @@ Al entregar cada video nuevo, agregarlo aquí.
 - tus_amigos: estudio de 21.000 millones de amistades
 
 ## Plata del día a día (línea B)
+- minimo_sin_trabajar: cuánta plata se necesita para recibir un mínimo al mes solo con intereses ($162 M; $351 M con inflación)
 - tinto_diario: un tinto de $1.500 diario en 10 y 20 años
 - reto_52_semanas: el reto de ahorro de las 52 semanas ($1.378.000)
 - gota_a_gota, gota_gota_2: préstamos gota a gota

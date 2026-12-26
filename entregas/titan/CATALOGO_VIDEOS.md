@@ -1,4 +1,4 @@
-# TITÁN · Catálogo de videos ya hechos (actualizado 24 dic 2026)
+# TITÁN · Catálogo de videos ya hechos (actualizado 26 dic 2026)
 
 **Regla (Lady, 20 dic 2026):** antes de proponer un tema, revisar esta lista y `entregas/titan/*/guiones.py`. No repetir el tema, el gancho ni la cuenta principal. Si una idea toca un tema ya hecho, decirlo y proponer otro ángulo solo si de verdad es distinto.
 Al entregar cada video nuevo, agregarlo aquí.
@@ -25,6 +25,8 @@ Al entregar cada video nuevo, agregarlo aquí.
 - nvidia_ley_chips: Nvidia −4,6 % por la ley de chips a China (22 dic 2026); $1 millón en una acción vs. S&P 500
 - peor_nochebuena: 24 dic 2018, S&P 500 −2,7 % y +5 % el 26; de 2.351 a 7.318
 - soat_2027: propuesta del SOAT 2027 (+6,3 % motos de hasta 200 cc); $30.400 al mes
+- iva_celulares: IVA del 19 % a celulares, computadores y compras del exterior desde el 1 ene 2027 (Ley de Rescate Fiscal); IVA vs. intereses a cuotas
+- tierras_raras: Trump firmaría la ley de chips y China respondería con tierras raras (94 % de los imanes)
 - banrep_sube: el Banco de la República subió la tasa a 12,5 % (18 dic 2026): deudas vs. CDT
 - btc_desplome: bitcoin −30 % en dos días
 - donde_rindio_2026: dónde rindió la plata en 2026 (bitcoin, oro, S&P…)

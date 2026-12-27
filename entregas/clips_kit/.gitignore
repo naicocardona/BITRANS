@@ -1,0 +1,8 @@
+.venv/
+entrada/*
+!entrada/.gitkeep
+trabajo/*
+!trabajo/.gitkeep
+salida/*
+!salida/.gitkeep
+__pycache__/

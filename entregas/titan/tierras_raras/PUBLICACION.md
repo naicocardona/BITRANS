@@ -2,6 +2,8 @@
 
 Dice «el martes» y «este viernes»: publicarlo el 26 o el 27 de diciembre. Si Trump firma antes, el video sigue siendo correcto (dice que lo anunció).
 
+**Actualización (28 dic):** el 27 de diciembre Trump anunció que dejará entrar en vigor la ley sin su firma (Reuters). Si ya está publicado, fijar un comentario con esa aclaración; si no, corregirlo antes de subirlo.
+
 Video único para TikTok y Shorts: `TITAN_TIERRAS_RARAS_TikTok_y_Shorts.mp4` (78 s, −14 LUFS), subtítulos `.srt` y portada `TITAN_TIERRAS_RARAS_Portada.jpg` (solo TikTok).
 
 ## TikTok

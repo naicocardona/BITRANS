@@ -1,4 +1,4 @@
-# TITÁN · Catálogo de videos ya hechos (actualizado 26 dic 2026)
+# TITÁN · Catálogo de videos ya hechos (actualizado 28 dic 2026)
 
 **Regla (Lady, 20 dic 2026):** antes de proponer un tema, revisar esta lista y `entregas/titan/*/guiones.py`. No repetir el tema, el gancho ni la cuenta principal. Si una idea toca un tema ya hecho, decirlo y proponer otro ángulo solo si de verdad es distinto.
 Al entregar cada video nuevo, agregarlo aquí.
@@ -27,6 +27,8 @@ Al entregar cada video nuevo, agregarlo aquí.
 - soat_2027: propuesta del SOAT 2027 (+6,3 % motos de hasta 200 cc); $30.400 al mes
 - iva_celulares: IVA del 19 % a celulares, computadores y compras del exterior desde el 1 ene 2027 (Ley de Rescate Fiscal); IVA vs. intereses a cuotas
 - tierras_raras: Trump firmaría la ley de chips y China respondería con tierras raras (94 % de los imanes)
+- cuba_bolsa: EE. UU. atacó Cuba (28 dic) y cómo reaccionó la bolsa en 26 sustos desde 1941 (misiles 1962, Pearl Harbor)
+- declarar_renta_2027: el tope para declarar renta baja a 1.040 UVT (≈ $58 M al año, ingresos de 2027); declarar no es pagar
 - banrep_sube: el Banco de la República subió la tasa a 12,5 % (18 dic 2026): deudas vs. CDT
 - btc_desplome: bitcoin −30 % en dos días
 - donde_rindio_2026: dónde rindió la plata en 2026 (bitcoin, oro, S&P…)

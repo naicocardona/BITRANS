@@ -1,4 +1,4 @@
-# TITÁN · Catálogo de videos ya hechos (actualizado 28 dic 2026)
+# TITÁN · Catálogo de videos ya hechos (actualizado 29 dic 2026)
 
 **Regla (Lady, 20 dic 2026):** antes de proponer un tema, revisar esta lista y `entregas/titan/*/guiones.py`. No repetir el tema, el gancho ni la cuenta principal. Si una idea toca un tema ya hecho, decirlo y proponer otro ángulo solo si de verdad es distinto.
 Al entregar cada video nuevo, agregarlo aquí.
@@ -13,6 +13,7 @@ Al entregar cada video nuevo, agregarlo aquí.
 - berkshire_recompras: recompras de Berkshire («tu porción crece»)
 - quien_manda: quién manda cuando pones dinero (caso Meta)
 - herederos_buffett, warren_buffett, buffett_tiempo, lo_que_nadie_ve, empezar_invertir: Warren Buffett (herencia, muerte y US$1.000 en 1965, 97 % después de los 65, caídas del 50 %, su consejo para empezar)
+- mejor_accion_2026: la mejor (Moderna ×8) y la peor (Fair Isaac −62 %) acción del S&P 500 en 2026; $1 millón en cada una vs. las 500
 - palas_fiebre: vender palas en la fiebre del oro
 - largo_100_dolares: US$100 al mes por 20 años en el S&P 500 (video largo)
 - regalo_accion: regalarle una acción a un niño (×8 desde 2008)

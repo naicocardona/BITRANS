@@ -1,4 +1,4 @@
-# TITÁN · Catálogo de videos ya hechos (actualizado 29 dic 2026)
+# TITÁN · Catálogo de videos ya hechos (actualizado 30 dic 2026)
 
 **Regla (Lady, 20 dic 2026):** antes de proponer un tema, revisar esta lista y `entregas/titan/*/guiones.py`. No repetir el tema, el gancho ni la cuenta principal. Si una idea toca un tema ya hecho, decirlo y proponer otro ángulo solo si de verdad es distinto.
 Al entregar cada video nuevo, agregarlo aquí.
@@ -60,6 +60,8 @@ Al entregar cada video nuevo, agregarlo aquí.
 - tinto_diario: un tinto de $1.500 diario en 10 y 20 años
 - reto_52_semanas: el reto de ahorro de las 52 semanas ($1.378.000)
 - gota_a_gota, gota_gota_2: préstamos gota a gota
+- arriendo_enero_2027: cuándo y cuánto pueden subir el arriendo en 2027 (12 meses del contrato, tope = inflación; $99.300 sobre $1.500.000)
+- usura_enero_2027: baja el tope de intereses de la tarjeta (29,27 % → 28,40 %); $8.700 de ahorro al año por millón; pagar la deuda cara antes de invertir
 - arrendar_vs_comprar: ¿arrendar es botar la plata?
 - tarjeta_cuotas, sin_tarjeta: compras a cuotas con tarjeta; no tener tarjeta
 - black_friday_real: descuentos falsos

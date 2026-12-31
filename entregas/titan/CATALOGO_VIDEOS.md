@@ -1,4 +1,4 @@
-# TITÁN · Catálogo de videos ya hechos (actualizado 30 dic 2026)
+# TITÁN · Catálogo de videos ya hechos (actualizado 31 dic 2026)
 
 **Regla (Lady, 20 dic 2026):** antes de proponer un tema, revisar esta lista y `entregas/titan/*/guiones.py`. No repetir el tema, el gancho ni la cuenta principal. Si una idea toca un tema ya hecho, decirlo y proponer otro ángulo solo si de verdad es distinto.
 Al entregar cada video nuevo, agregarlo aquí.
@@ -28,6 +28,7 @@ Al entregar cada video nuevo, agregarlo aquí.
 - soat_2027: propuesta del SOAT 2027 (+6,3 % motos de hasta 200 cc); $30.400 al mes
 - iva_celulares: IVA del 19 % a celulares, computadores y compras del exterior desde el 1 ene 2027 (Ley de Rescate Fiscal); IVA vs. intereses a cuotas
 - tierras_raras: Trump firmaría la ley de chips y China respondería con tierras raras (94 % de los imanes)
+- cuarto_anio_bolsa: cuarto año seguido de alza del S&P 500 (2023–2026) y qué pasó en el quinto año de las 5 rachas anteriores; $1 millón desde 2023 ≈ $1,9 M
 - cuba_bolsa: EE. UU. atacó Cuba (28 dic) y cómo reaccionó la bolsa en 26 sustos desde 1941 (misiles 1962, Pearl Harbor)
 - declarar_renta_2027: el tope para declarar renta baja a 1.040 UVT (≈ $58 M al año, ingresos de 2027); declarar no es pagar
 - banrep_sube: el Banco de la República subió la tasa a 12,5 % (18 dic 2026): deudas vs. CDT
@@ -60,6 +61,7 @@ Al entregar cada video nuevo, agregarlo aquí.
 - tinto_diario: un tinto de $1.500 diario en 10 y 20 años
 - reto_52_semanas: el reto de ahorro de las 52 semanas ($1.378.000)
 - gota_a_gota, gota_gota_2: préstamos gota a gota
+- cambios_1_enero: resumen de 5 cambios desde el 1 ene 2027 (mínimo, IVA, gaseosas, salud para más de 3 mínimos, renta)
 - arriendo_enero_2027: cuándo y cuánto pueden subir el arriendo en 2027 (12 meses del contrato, tope = inflación; $99.300 sobre $1.500.000)
 - usura_enero_2027: baja el tope de intereses de la tarjeta (29,27 % → 28,40 %); $8.700 de ahorro al año por millón; pagar la deuda cara antes de invertir
 - arrendar_vs_comprar: ¿arrendar es botar la plata?

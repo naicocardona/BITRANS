@@ -1,4 +1,4 @@
-# TITÁN · Catálogo de videos ya hechos (actualizado 31 dic 2026)
+# TITÁN · Catálogo de videos ya hechos (actualizado 1 ene 2027)
 
 **Regla (Lady, 20 dic 2026):** antes de proponer un tema, revisar esta lista y `entregas/titan/*/guiones.py`. No repetir el tema, el gancho ni la cuenta principal. Si una idea toca un tema ya hecho, decirlo y proponer otro ángulo solo si de verdad es distinto.
 Al entregar cada video nuevo, agregarlo aquí.
@@ -61,6 +61,7 @@ Al entregar cada video nuevo, agregarlo aquí.
 - tinto_diario: un tinto de $1.500 diario en 10 y 20 años
 - reto_52_semanas: el reto de ahorro de las 52 semanas ($1.378.000)
 - gota_a_gota, gota_gota_2: préstamos gota a gota
+- gasolina_enero_2027: la gasolina subió $1.770 por galón en Bogotá ($18.101) el 1 ene 2027; cuánto cuesta al mes en moto y carro (≈ $425.000 al año)
 - cambios_1_enero: resumen de 5 cambios desde el 1 ene 2027 (mínimo, IVA, gaseosas, salud para más de 3 mínimos, renta)
 - arriendo_enero_2027: cuándo y cuánto pueden subir el arriendo en 2027 (12 meses del contrato, tope = inflación; $99.300 sobre $1.500.000)
 - usura_enero_2027: baja el tope de intereses de la tarjeta (29,27 % → 28,40 %); $8.700 de ahorro al año por millón; pagar la deuda cara antes de invertir
@@ -82,6 +83,8 @@ Al entregar cada video nuevo, agregarlo aquí.
 
 ## Reflexiones
 - reflexion_envidia, reflexion_levantarse, reflexion_no_rendirse
+
+- propositos_2027: los propósitos sí ayudan (46 vs. 4 de cada 100) y el truco de «voy a apartar» en vez de «voy a dejar de gastar»; $100.000 al mes
 
 ## Referencias sin usar
 - referencias_pendientes/ref_el_elegido.mp4: superación llevada a la disciplina de invertir

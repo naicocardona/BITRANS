@@ -22,3 +22,12 @@ Educational content.
 
 **Comentario para fijar:** Keep the nickel or GAME OVER? 🎮
 *¿Dejamos la moneda de 5 o fin del juego?*
+
+## TikTok
+**Descripción (copiar):**
+```
+This coin costs 13 cents to make. It's worth 5. 🎮 Keep the nickel, or GAME OVER? #coins #nickel #money #didyouknow #learnontiktok
+```
+*Esta moneda cuesta 13 centavos y vale 5. ¿La dejamos o fin del juego?*
+
+**Portada:** el archivo `_Cover.jpg` de esta carpeta.

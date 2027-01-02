@@ -25,3 +25,12 @@ Example prices in the video are made up. Educational content. Not affiliated wit
 *Ve a revisar ya mismo. ¿Cuál fue el saldo más pequeño que encontraste?*
 
 **Nombre del canal:** Who Pockets That? · usuario sugerido: @whopocketsthat (confirmar al crearlo)
+
+## TikTok
+**Descripción (copiar):**
+```
+Somebody is getting paid for the coffee you never ordered ☕👀 Go check your old gift cards. How much did you find? #giftcard #coffee #money #didyouknow #learnontiktok
+```
+*Alguien recibe plata por el café que nunca pediste. Revisa tus tarjetas de regalo viejas. ¿Cuánto encontraste?*
+
+**Portada:** el archivo `_Cover.jpg` de esta carpeta.

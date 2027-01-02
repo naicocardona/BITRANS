@@ -19,7 +19,4 @@ Pronombre: vacío. Mismos videos que en YouTube.
 Hidden money in everyday things 💸 Real numbers.
 So… who pockets that?
 ```
-**Textos para los 3 videos:**
-1. Someone's getting paid for the coffee you never ordered ☕ Check your gift cards. How much did you find? #giftcard #money #didyouknow
-2. It costs 13 cents to make a nickel 🎮 Keep it or game over? #coins #money #didyouknow
-3. Lift up a McDonald's and look what's under it 🍟 What should we lift next? #business #money #didyouknow
+Los textos de cada video están en su `PUBLICACION.md`.

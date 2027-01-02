@@ -5,6 +5,7 @@
 - Voz: Drew, ElevenLabs `q0IMILNRPxOgtBTS4taI`, `eleven_v4`, 1 toma (~1 crédito por carácter).
 - **Ritmo:** 3 videos el 2 ene 2027 para calentar el canal; después, uno diario (reemplaza los 3 por semana de abajo). Canal: @WhoPocketsThat.
 - **Mucha dopamina:** que la gente se quede enganchada. Algo nuevo cada segundo, golpes con sonido, acertijos, contadores y remates.
+- **Entregar SIEMPRE con cada video (Lady, 2 ene 2027), listo para copiar en el chat y en `PUBLICACION.md`:** Shorts → título y descripción; TikTok → descripción y foto de portada (texto importante entre y=260 y y=1660, porque la cuadrícula recorta). Todo en inglés con su traducción.
 - **No repetir:** revisar `CATALOGO_VIDEOS.md` antes de cada video y variar el estilo visual (hay varios; si hace falta, buscar skills en GitHub y revisar código y licencia antes de usarlas).
 
 **Kit propio (`tools/en/`):** `lib.js` (motor de recortes), `pixel.js` (8 bits), `iso.js` (3D isométrico), `build.sh <film> <words> <carpeta> [lib|pixel|iso]`, `voice.py` (control de voz), `mix.py` (música propia: funk, chip o lounge; −14 LUFS), `align_asr.py` y `asr.py` en inglés; render con `tools/hd_render.cjs`. ElevenLabs entrega el tiempo de cada palabra en `creative_get_flow_run_status` (campo `words`): usarlo para los subtítulos. Ejemplo: `tools/en/gift_card/film.js`.

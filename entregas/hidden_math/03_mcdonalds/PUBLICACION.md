@@ -20,3 +20,12 @@ Terms vary by franchise type and country. Educational content. Not affiliated wi
 
 **Comentario para fijar:** What should we lift up next: a gym, an airline, a coffee shop, or a movie theater? 👇
 *¿Qué levantamos después: un gimnasio, una aerolínea, una cafetería o un cine?*
+
+## TikTok
+**Descripción (copiar):**
+```
+Lift up a McDonald's and look what's under it 🍟💵 What should we look under next: a gym, an airline, or a movie theater? #mcdonalds #business #money #didyouknow #learnontiktok
+```
+*Levanta un McDonald's y mira lo que hay debajo. ¿Qué miramos después: un gimnasio, una aerolínea o un cine?*
+
+**Portada:** el archivo `_Cover.jpg` de esta carpeta.

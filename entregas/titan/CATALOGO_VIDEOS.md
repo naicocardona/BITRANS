@@ -1,4 +1,4 @@
-# TITÁN · Catálogo de videos ya hechos (actualizado 1 ene 2027)
+# TITÁN · Catálogo de videos ya hechos (actualizado 2 ene 2027)
 
 **Regla (Lady, 20 dic 2026):** antes de proponer un tema, revisar esta lista y `entregas/titan/*/guiones.py`. No repetir el tema, el gancho ni la cuenta principal. Si una idea toca un tema ya hecho, decirlo y proponer otro ángulo solo si de verdad es distinto.
 Al entregar cada video nuevo, agregarlo aquí.
@@ -61,6 +61,8 @@ Al entregar cada video nuevo, agregarlo aquí.
 - tinto_diario: un tinto de $1.500 diario en 10 y 20 años
 - reto_52_semanas: el reto de ahorro de las 52 semanas ($1.378.000)
 - gota_a_gota, gota_gota_2: préstamos gota a gota
+- iva_pedidos_2027: IVA del 19 % a pedidos de EE. UU. de hasta US$200 (China ya debía pagarlo); cuenta la fecha de entrada al país; $228.000 al año
+- cuentas_propias_4x1000: mover plata entre cuentas propias ya no paga 4x1.000 (art. 137, Ley 2646); distinto de cuatro_por_mil, que explicaba el cobro
 - gasolina_enero_2027: la gasolina subió $1.770 por galón en Bogotá ($18.101) el 1 ene 2027; cuánto cuesta al mes en moto y carro (≈ $425.000 al año)
 - cambios_1_enero: resumen de 5 cambios desde el 1 ene 2027 (mínimo, IVA, gaseosas, salud para más de 3 mínimos, renta)
 - arriendo_enero_2027: cuándo y cuánto pueden subir el arriendo en 2027 (12 meses del contrato, tope = inflación; $99.300 sobre $1.500.000)

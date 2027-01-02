@@ -13,6 +13,7 @@
 - **Respuestas a comentarios de TikTok (15 dic 2026, Lady):** sin corazones (💛❤️ ni ningún emoji de corazón). Datos siempre correctos y verificados, porque la gente confía en ellos. No nombrar apps ni brokers (no hay publicidad paga).
 - Sus palabras: «no podemos tener errores», «que no se te olvide nada», «siempre mejorar cada video», «que sea más automático». Ella edita al final; la idea es que todo salga bien a la primera.
 - Proyectos independientes, cada uno con sus reglas: TITÁN HOLDING, NAS100 EDGE LAB, LUKAS, NUVA.
+- **Canal en inglés «The Hidden Math» (nombre provisional; 2 ene 2027, Lady):** se trabaja en OTRO chat y en la rama `claude/hidden-math`, para no mezclarlo con TITÁN. Reglas: `entregas/hidden_math/BASES.md`. Si la sesión es de ese canal, mandan esas reglas (idioma, voz, firma y rama) sobre las de TITÁN.
 - **Este equipo es solo para hacer videos**, cuando Lady trae una idea (7 nov 2026). El resto del trabajo de LUKAS y NUVA (app, guías, prototipos, anuncios) lo hace ella desde su computador: no pedirlo, rescatarlo ni archivarlo aquí.
 - No inventar datos: cifras exactas y con fuente. Los ejemplos hipotéticos se marcan como tales.
 - **Peso:** los videos para redes se exportan en máxima calidad (crf 18), aunque pesen más de 30 MB; Lady lo autorizó el 7 nov 2026. Límite práctico: menos de 100 MB por archivo, que es el máximo de GitHub.

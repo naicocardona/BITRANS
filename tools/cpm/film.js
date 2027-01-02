@@ -1,150 +1,151 @@
-// TITÁN · «Pasar tu propia plata ya no paga 4x1.000» (sábado 2 ene 2027) · VIDEO ÚNICO TikTok + Shorts · kit híbrido
-// Fuentes y cuentas: entregas/titan/cuentas_propias_4x1000/guiones.py
+// TITÁN · «El 4x1000: el cobro que casi nadie revisa» · Short (sh) y TikTok (tk) · kit híbrido (tools/hd_lib.js) · línea B · plata del día a día
+// GMF 4 por mil en retiros y transferencias. Exención: hasta 350 UVT al mes en cuentas de ahorro (y depósitos electrónicos / tarjetas prepago) de una sola persona
+// (ET art. 879 num. 1 y art. 881-1; DIAN Concepto 005976 de 2024). UVT 2026 $52.374 (Res. DIAN 000238 de 2025) → $18.330.900. No aplica a corrientes ni a cuentas con dos titulares (Gerencie).
+// EJEMPLO HIPOTÉTICO: $3.000.000 al mes sin exención → $12.000 al mes, $144.000 al año.
 'use strict';
+const TK = MODE === 'tk';
 const sec = id => SEC[id];
 const has = id => !!SEC[id];
-const YOU = C.gold, GRN = '#2E9E5B', RED2 = '#C8423A', PK = '#FFD3CB', MT = '#B8F0CF';
-function src(c, s, y = 1430) { tx(c, s, 540, y, { size: 24, f: 'ui', al: .8, max: 1000 }); }
-function coin(c, x, y, r, k) { if (k <= 0) return; c.save(); c.translate(x, y); c.scale(k, k); c.fillStyle = C.gold; c.strokeStyle = C.ink; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill(); c.stroke(); c.restore(); }
-function box(c, x, y, w, h, col, sd, lc) { shp(c, R4(x, y, w, h), col, { sharp: true, w: 4, lc: lc || C.ink, seed: sd }); }
-const shake = (T, t0, d = .45) => T > t0 && T < t0 + d ? .01 * Math.sin(T * 80) : 0;
-// cierre nocturno: estrellas, monedas y tres personas
-function closing(c, T, L, t0, t_cm, t_cc, t_end) {
-  for (let k = 0; k < 18; k++) { const x = (k * 197) % 1040 + 20, y = (k * 131) % 380 + 80, a = .35 + .55 * Math.abs(Math.sin(T * 2 + k)); c.save(); c.globalAlpha = a; c.fillStyle = C.gold; c.beginPath(); c.arc(x, y, 3, 0, TAU); c.fill(); c.restore(); }
-  if (T > t_cm) tag(c, 'TE LEO EN LOS COMENTARIOS', 540, 860, { size: 36, bg: C.gold, sc: pb(T, t_cm) });
-  [[220, C.navy2, 1, 21], [540, YOU, 0, 5], [860, C.lav, -1, 22]].forEach(([x, sh, lk, sd], i) => person(c, x, 1350, .8, { seed: sd, shirt: sh, ...idle(T, i), look: lk, mouth: 'smile', armR: i === 1 ? [2.6, .5 + .25 * Math.sin(T * 6)] : undefined }));
-  const ke = pr(T, Math.max(t_cc, t_end - 1.5), .5); if (ke > 0) tx(c, 'Contenido educativo. No es una recomendación de inversión.', 540, 1450, { size: 32, f: 'ui', col: C.chalk, al: ke, max: 980 });
-  tx(c, 'TITÁN HOLDING', 540, 1530, { size: 40, col: C.gold, sh: null, al: pr(T, t_end - .5, .5) }); }
-const zk = z => 1 + (z - 1) * .5; // cámara suave: el título nunca toca la firma
-const Z = (c, T, L, ks, x = 0) => camS(c, T, 540, 960, zk(key(T, ks)) + .012 * Math.sin(L * 1.1) + x);
-function cal(c, x, y, s, top, num, sd, k = 1, col = RED2) { if (k <= 0) return; c.save(); c.translate(x, y); c.scale(s * k, s * k); box(c, -120, -130, 240, 260, '#FFFFFF', sd); box(c, -120, -130, 240, 70, col, sd + 1); tx(c, top, 0, -93, { size: 40, f: 'ui', col: '#FFFFFF' }); tx(c, num, 0, 35, { size: 130, f: 'ui', col: C.ink }); c.restore(); }
-function poly(c, pts, p, col, w = 12) { const u = p * (pts.length - 1), k = Math.floor(u), q = pts.slice(0, k + 1); if (k < pts.length - 1) q.push([lerp(pts[k][0], pts[k + 1][0], u - k), lerp(pts[k][1], pts[k + 1][1], u - k)]); if (q.length > 1) ln(c, q, { w, col, straight: true, seed: 12 }); return q[q.length - 1]; }
+function src(c, s, y = 1312) { tx(c, s, 540, y, { size: 22, f: 'ui', al: .75, max: 1000 }); }
+const GRN = '#7FBF8E', GRND = '#3E7A52';
 
+// ---------- piezas ----------
+function atm(c, x, y, s, T) { c.save(); c.translate(x, y); c.scale(s, s);
+  shp(c, R4(-170, -330, 340, 560), '#3B4466', { w: 5, lc: C.ink, seed: 7000, hatch: shade('#3B4466', .6), hal: .2 });
+  shp(c, R4(-120, -280, 240, 150), '#DCEFF5', { sharp: true, w: 4, lc: C.ink, seed: 7001 }); tx(c, 'CAJERO', 0, -205, { size: 34, f: 'ui', col: C.navy, sh: null });
+  for (let i = 0; i < 9; i++) shp(c, R4(-75 + (i % 3) * 55, -90 + Math.floor(i / 3) * 45, 40, 32), C.paper, { sharp: true, w: 3, lc: C.ink, seed: 7010 + i });
+  shp(c, R4(-110, 70, 220, 26), C.ink, { sharp: true, line: false }); c.restore(); }
+function bill(c, x, y, s, rot, seed, o = {}) { c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s);
+  shp(c, R4(-120, -55, 240, 110), o.col || '#E7C9A6', { sharp: true, w: 4, lc: C.ink, seed });
+  shp(c, blob(0, 0, 36, 36, seed + 1, { n: 16, amp: .03 }), C.paper, { w: 3, lc: C.ink, seed: seed + 1 });
+  tx(c, o.t || '$', 0, 2, { size: 30, f: 'ui', col: C.ink, sh: null }); if (o.bite) { c.fillStyle = C.paper; c.beginPath(); c.arc(120, -55, 34 * o.bite, 0, TAU); c.fill(); }
+  c.restore(); }
+function coin(c, x, y, r = 22, lbl) { c.fillStyle = C.gold; c.beginPath(); c.ellipse(x, y, r, r * .9, 0, 0, TAU); c.fill(); c.strokeStyle = C.ink; c.lineWidth = 3; c.stroke(); if (lbl) tx(c, lbl, x, y + 1, { size: r * .9, f: 'ui', col: C.ink, sh: null }); }
+function scissors(c, x, y, s, T, open) { c.save(); c.translate(x, y); c.scale(s, s); const a = .35 * open;
+  for (const sd of [-1, 1]) { c.save(); c.rotate(sd * a); shp(c, [[0, -8], [140, -4 * sd], [140, 4 * sd], [0, 8]], '#C9CCD4', { w: 4, lc: C.ink, seed: 7100 + sd }); shp(c, blob(-40, sd * 24, 26, 18, 7110 + sd, { n: 14 }), C.red, { w: 4, lc: C.ink, seed: 7110 + sd }); c.restore(); }
+  c.restore(); }
+function receipt(c, x, y, s, rot, rows, k = 1, o = {}) { if (k <= 0) return; c.save(); c.translate(x, y); c.rotate(rot); c.scale(s * k, s * k);
+  const h = 120 + rows.length * 56; shp(c, R4(-270, -h / 2, 540, h), C.paper, { sharp: true, w: 5, lc: C.ink, seed: o.seed ?? 7200 });
+  tx(c, o.title || 'EXTRACTO', 0, -h / 2 + 42, { size: 34, f: 'ui', col: C.ink, sh: null });
+  rows.forEach(([a, b, hi], i) => { const yy = -h / 2 + 100 + i * 56; if (hi) { c.save(); c.globalAlpha = .55; c.fillStyle = '#FFE58A'; c.fillRect(-255, yy - 22, 510 * hi, 44); c.restore(); }
+    tx(c, a, -245, yy, { size: 22, f: 'ui', align: 'left', col: C.ink, sh: null }); tx(c, b, 245, yy, { size: 24, f: 'ui', align: 'right', col: hi ? C.red : C.ink, sh: null }); });
+  c.restore(); }
+function shield(c, x, y, s, T, k = 1) { if (k <= 0) return; c.save(); c.translate(x, y); c.scale(s * k, s * k);
+  shp(c, [[0, -150], [130, -100], [115, 60], [0, 150], [-115, 60], [-130, -100]], GRN, { w: 6, lc: C.ink, seed: 7300, hatch: shade(GRN, .6), hal: .2 });
+  ln(c, [[-50, 0], [-10, 45], [60, -50]], { w: 14, col: C.paper, seed: 7301 }); c.restore(); }
+function acct(c, x, y, s, rot, t1, t2, col, k = 1, cross = 0) { if (k <= 0) return; c.save(); c.translate(x, y); c.rotate(rot); c.scale(s * k, s * k);
+  shp(c, R4(-200, -110, 400, 220), col, { w: 5, lc: C.ink, seed: 7400 + t1.length }); shp(c, R4(-200, -110, 400, 60), C.navy, { sharp: true, w: 4, lc: C.ink, seed: 7410 + t1.length });
+  tx(c, t1, 0, -80, { size: 30, f: 'ui', col: C.paper, sh: null, max: 370 }); tx(c, t2, 0, 30, { size: 30, f: 'ui', col: C.ink, sh: null, max: 370 });
+  if (cross > 0) { ln(c, [[-170, -80], [-170 + 340 * cross, 80]], { w: 14, col: C.red, straight: true, seed: 7420 }); ln(c, [[-170, 80], [-170 + 340 * cross, -80]], { w: 14, col: C.red, straight: true, seed: 7421 }); }
+  c.restore(); }
+function hipo(c, y = 330, k = 1) { tag(c, 'EJEMPLO HIPOTÉTICO', 540, y, { size: 26, bg: C.paper, sc: k }); }
 
-// gráfico: P = puntos 0..1 (x, y hacia abajo); p = progreso
-function chart(c, x, y, w, h, P, p, col, sd, k = 1) { if (k <= 0) return; c.save(); c.translate(x, y); c.scale(k, k); box(c, -w / 2, -h / 2, w, h, '#FFFFFF', sd); if (p > 0) ln(c, P.map(([a, b]) => [-w / 2 + 50 + a * (w - 100), -h / 2 + 50 + b * (h - 100)]), { w: 11, col, straight: true, p, seed: sd + 1 }); c.restore(); }
-
-
-const peso = v => '$' + Math.round(v).toLocaleString('de-DE');
-
-function phone(c, x, y, s, k, sd, draw, rot = 0) { if (k <= 0) return; c.save(); c.translate(x, y); c.rotate(rot); c.scale(s * k, s * k); box(c, -120, -215, 240, 430, C.navy, sd, C.ink); box(c, -103, -185, 206, 355, '#FFFFFF', sd + 1); c.fillStyle = C.chalk; c.beginPath(); c.arc(0, 192, 11, 0, TAU); c.fill(); if (draw) draw(c); c.restore(); }
-function pack(c, x, y, s, k, sd, lab) { if (k <= 0) return; c.save(); c.translate(x, y); c.scale(s * k, s * k); box(c, -120, -100, 240, 200, '#D9A566', sd); box(c, -22, -100, 44, 200, '#F1D9A8', sd + 1); if (lab) tag(c, lab, 0, 30, { size: 40, bg: C.paper }); c.restore(); }
-function form(c, x, y, s, k, sd, T, title, rot = 0, chk = 3) { if (k <= 0) return; c.save(); c.translate(x, y); c.rotate(rot); c.scale(s * k, s * k); box(c, -190, -240, 380, 480, '#FFFFFF', sd); box(c, -190, -240, 380, 84, C.lav, sd + 1); tx(c, title, 0, -196, { size: 42, f: 'ui', max: 340 }); for (let i = 0; i < 4; i++) { box(c, -155, -120 + i * 82, 48, 48, C.paper, sd + 2 + i); ln(c, [[-85, -96 + i * 82], [150 - (i % 2) * 50, -96 + i * 82]], { w: 8, col: '#C9C6BE', straight: true, seed: sd + 8 + i }); if (i < chk) ln(c, [[-148, -98 + i * 82], [-132, -80 + i * 82], [-100, -122 + i * 82]], { w: 9, col: GRN, straight: true, seed: sd + 12 + i }); } c.restore(); }
-function flecha(c, x, y, s, d, col, sd) { const p = [[-14, 80], [14, 80], [14, -10], [46, -10], [0, -80], [-46, -10], [-14, -10]]; shp(c, p.map(([a, b]) => [x + a * s, y + b * s * d]), col, { sharp: true, w: 5, lc: C.ink, seed: sd }); }
-
-const clp = v => Math.max(0, Math.min(1, v));
-
-const disc = (c, x, y, r, col, w = 5) => { c.fillStyle = col; c.strokeStyle = C.ink; c.lineWidth = w; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.stroke(); };
-function frasco(c, x, y, s, k, sd, l, n, col) { if (k <= 0) return; c.save(); c.translate(x, y); c.scale(s * k, s * k); box(c, -140, -150, 280, 300, '#FFFFFF', sd); if (n > 0) box(c, -140, 150 - 280 * n, 280, 280 * n, col, sd + 1); box(c, -62, -174, 124, 28, C.navy, sd + 2); tx(c, l, 0, 10, { size: 48, f: 'ui', max: 250 }); c.restore(); }
-function equis(c, x, y, r, k, sd) { if (k <= 0) return; ln(c, [[x - r * k, y - r * k], [x + r * k, y + r * k]], { w: 17, col: RED2, straight: true, seed: sd }); ln(c, [[x + r * k, y - r * k], [x - r * k, y + r * k]], { w: 17, col: RED2, straight: true, seed: sd + 1 }); }
-function visto(c, x, y, r, k, sd) { if (k <= 0) return; c.save(); c.translate(x, y); c.scale(k, k); disc(c, 0, 0, r, MT); ln(c, [[-r * .5, 0], [-r * .1, r * .42], [r * .55, -r * .45]], { w: 11, col: GRN, straight: true, seed: sd }); c.restore(); }
-
-function banco(c, x, y, s, k, sd, l, col) { if (k <= 0) return; c.save(); c.translate(x, y); c.scale(s * k, s * k); shp(c, [[-190, -110], [0, -215], [190, -110]], col, { sharp: true, w: 6, lc: C.ink, seed: sd }); box(c, -175, -110, 350, 54, '#FFFFFF', sd + 1); tx(c, l, 0, -82, { size: 42, f: 'ui', max: 330 }); for (let i = 0; i < 4; i++) box(c, -152 + i * 88, -56, 42, 176, '#FFFFFF', sd + 2 + i); box(c, -190, 120, 380, 42, col, sd + 7); c.restore(); }
-function hoja(c, x, y, s, k, sd, title, rot = 0) { if (k <= 0) return; c.save(); c.translate(x, y); c.rotate(rot); c.scale(s * k, s * k); box(c, -210, -260, 420, 520, '#FFFFFF', sd); box(c, -210, -260, 420, 88, C.lav, sd + 1); tx(c, title, 0, -213, { size: 46, f: 'ui', max: 380 }); c.restore(); }
-// monedas que viajan de un banco al otro
-function pasa(c, T, x1, x2, y, on = true) { if (on) for (let i = 0; i < 5; i++) { const u = (T * .75 + i / 5) % 1; coin(c, lerp(x1, x2, u), y - 110 * Math.sin(u * Math.PI), 30, Math.min(1, 6 * u, 6 * (1 - u))); } }
-
-// 1 · Gancho
-if (has('gancho')) { const s = 'gancho', t_p = As(s, 'tu propia'), t_b = As(s, 'de un banco'), t_c = As(s, 'acaba de');
-  hit(.05, 24, 'impact'); hit(t_p + .05, 20, 'stamp'); hit(t_b + .05, 16, 'whoosh'); hit(t_c + .1, 32, 'impact');
+// ================= escenas =================
+// 1 · Gancho: sacas plata del cajero y unas tijeras le cortan un pedacito al billete
+if (has('gancho')) { const s = 'gancho', t_s = As(s, 'sacas plata'), t_i = As(s, 'un impuesto'), t_4 = As(s, 'cuatro por mil.');
+  hit(.05, 8, 'stamp'); hit(t_i + .2, 12, 'impact'); hit(t_4 + .1, 16, 'stamp');
   scene(s, null, (c, T, L) => {
-    const n = T > t_c - .15; bg(c, T); Z(c, T, L, [[0, 1.08], [.6, 1.0], [t_p, 1.0], [t_p + .3, 1.06], [t_b, 1.0], [t_c, 1.0], [t_c + .3, 1.09]], shake(T, .05) + shake(T, t_c));
-    tx(c, '¿4x1.000 POR MOVER', 540, 200, { size: 92, col: C.ink, sh: C.goldL, sc: 1 + settle(T, .03, { amp: .08, freq: 3, decay: 5 }), max: 960 }); tx(c, n ? 'ESO ACABA DE CAMBIAR' : 'TU PROPIA PLATA?', 540, 312, { size: n ? 84 : 104, col: n ? GRN : RED2, sh: C.goldL, sc: n ? pb(T, t_c - .15) : 1 + settle(T, t_p, { amp: .12, freq: 3, decay: 5 }), max: 960 });
-    banco(c, 240, 700, 1.0, 1 + settle(T, t_b, { amp: .08, freq: 4, decay: 5 }), 24000, 'TU BANCO', C.lav); banco(c, 840, 700, 1.0, 1 + settle(T, t_b + .3, { amp: .08, freq: 4, decay: 5 }), 24010, 'TU OTRO BANCO', C.goldL); pasa(c, T, 250, 830, 520);
-    pill(c, '4x1.000', 540, 700, { size: 66, f: 'ui', col: PK, sc: 1 + .05 * Math.sin(T * 6) }); if (n) { equis(c, 540, 700, 105, pb(T, t_c - .15), 24020); } burst(c, 540, 700, T, t_c, { R: 560, col: GRN });
-    pill(c, n ? 'YA NO SE COBRA' : 'TE COBRABAN', 540, 985, { size: 76, f: 'ui', col: n ? MT : C.gold, sc: n ? pb(T, t_c - .1) : 1 + .03 * Math.sin(T * 5) });
-    person(c, 540, 1430, .8, { seed: 5, shirt: YOU, ...idle(T), look: 0, mouth: n ? 'grin' : 'o', armL: [2.7, .5 + .2 * Math.sin(T * 8)], armR: n ? [2.7, .5 + .2 * Math.cos(T * 8)] : [1.9, 1.7], jump: n ? 18 * Math.abs(Math.sin(T * 6)) : 0 });
-    src(c, 'Entre cuentas que están solo a tu nombre · Ley 2646 de 2026, art. 137', 1475);
+    bg(c, T); camS(c, T, 540, key(T, [[0, 960], [t_4, 960], [t_4 + .6, 930]]), key(T, [[0, 1.0], [t_4, 1.0], [t_4 + .6, 1.06]]) + .01 * Math.sin(L * 1.3));
+    tx(c, 'EL COBRO QUE', 540, 190, { size: 90, col: C.ink, sc: 1 + settle(T, .05, { amp: .1, freq: 3, decay: 5 }) });
+    tx(c, 'CASI NADIE REVISA', 540, 295, { size: 86, col: C.goldD, sh: C.ink, sc: pb(T, .2), max: 1000 });
+    atm(c, 300, 900, 1.0, T);
+    const u = pr(T, Math.min(t_s, .6), .9, easeOutBack); const bite = pr(T, t_i + .2, .4);
+    bill(c, lerp(300, 640, u), lerp(980, 760, u), 1.1, -.08 * u, 7500, { bite });
+    if (T > t_i - .2 && T < t_i + 1.6) scissors(c, 840, 620, 1.0, T, .5 + .5 * Math.sin(T * 14));
+    stamp(c, '4x1000', 760, 520, T, t_4 + .1, { size: 96, col: C.red, rot: -.06 });
+    person(c, 820, 1420, .85, { seed: 4, shirt: C.gold, flip: true, ...idle(T), look: -1, mouth: T > t_i ? 'o' : 'smile', brow: T > t_i ? 1 : 0 });
   }); }
 
-// 2 · El cambio
-if (has('cambio')) { const s = 'cambio', t0 = sec(s).t0, t_d = As(s, 'veinticuatro'), t_s = As(s, 'solo a'), t_y = As(s, 'ya no'), t_b = As(s, 'bancos distintos');
-  hit(t0 + .05, 14, 'whoosh'); hit(t_d + .1, 22, 'stamp'); hit(t_s + .1, 18, 'stamp'); hit(t_y + .1, 30, 'impact'); hit(t_b + .1, 20, 'stamp');
+// 2 · TikTok · $4 por cada $1.000: parece poquito, pero suma
+if (has('que')) { const s = 'que', t_4 = As(s, 'cuatro pesos'), t_r = As(s, 'retiras o transfieres.'), t_p = As(s, 'Parece poquito,'), t_s = As(s, 'se va sumando');
+  hit(t_4 + .1, 12, 'impact'); hit(t_r + .1, 8, 'ping'); hit(t_p + .1, 8, 'ping'); hit(t_s + .1, 12, 'impact');
   scene(s, 'whip', (c, T, L) => {
-    bg(c, T); Z(c, T, L, [[t0, 1.05], [t_d, 1.0], [t_d + .3, 1.05], [t_s, 1.0], [t_y, 1.0], [t_y + .3, 1.08], [t_b, 1.0], [t_b + .3, 1.05]], shake(T, t_y));
-    const y = T > t_y - .1; tx(c, y ? 'YA NO PAGA 4x1.000' : 'DESDE EL 24 DE DICIEMBRE', 540, 205, { size: y ? 96 : 74, col: y ? GRN : C.ink, sh: C.goldL, sc: y ? pb(T, t_y - .1) : pb(T, t0 - .4), max: 960 });
-    cal(c, 540, 450, .92, 'DIC', '24', 24100, pb(T, t0 - .3) * (1 + settle(T, t_d, { amp: .16, freq: 4, decay: 5 }))); 
-    banco(c, 225, 740, .92, pb(T, t0 - .25) * (1 + settle(T, t_b, { amp: .1, freq: 4, decay: 5 })), 24110, 'BANCO 1', C.lav); banco(c, 855, 740, .92, pb(T, t0 - .15) * (1 + settle(T, t_b + .15, { amp: .1, freq: 4, decay: 5 })), 24120, 'BANCO 2', C.goldL); pasa(c, T, 400, 690, 790);
-    tag(c, 'A TU NOMBRE', 225, 935, { size: 40, bg: MT, sc: pb(T, t_s) }); tag(c, 'A TU NOMBRE', 855, 935, { size: 40, bg: MT, sc: pb(T, t_s + .15) });
-    pill(c, T > t_b - .1 ? 'AUNQUE SEAN BANCOS DISTINTOS' : y ? '4x1.000: $0' : 'ENTRE TUS CUENTAS', 540, 1035, { size: T > t_b - .1 ? 48 : 62, f: 'ui', col: y ? MT : C.gold, sc: T > t_b - .1 ? pb(T, t_b - .1) : y ? pb(T, t_y) : pb(T, t0 - .1) * (1 + .03 * Math.sin(T * 5)) }); burst(c, 540, 820, T, t_y + .05, { R: 560, col: GRN });
-    person(c, 540, 1440, .8, { seed: 5, shirt: YOU, ...idle(T), look: T > t_b ? 1 : -1, mouth: y ? 'grin' : 'smile', armL: T > t_s ? [2.5, .3 + .2 * Math.sin(T * 6)] : undefined, armR: T > t_s ? [2.5, .3 + .2 * Math.cos(T * 6)] : undefined });
-    src(c, 'Ley 2646 de 2026: rige desde su promulgación, el 24 de diciembre', 1490);
+    bg(c, T); camS(c, T, 540, 940, key(T, [[0, 1.0], [t_s, 1.0], [t_s + .5, 1.05]]) + .012 * Math.sin(L));
+    tx(c, '¿CUÁNTO ES?', 540, 200, { size: 96, col: C.ink, sc: pb(T, sec(s).t0 - .3) });
+    pill(c, '$4 POR CADA $1.000', 540, 330, { size: 52, f: 'ui', col: C.gold, sc: pb(T, t_4) });
+    bill(c, 300, 620, 1.3, -.05, 7600, { t: '$1.000' });
+    for (let k = 0; k < 4; k++) { const u = pr(T, t_4 + .3 + k * .25, .5, easeOutBack); if (u <= 0) continue; coin(c, lerp(300, 660 + k * 60, u), lerp(620, 600, u) - Math.sin(u * Math.PI) * 120, 30, '$1'); }
+    tag(c, 'AL RETIRAR O TRANSFERIR', 540, 820, { size: 30, bg: C.paper, sc: pb(T, t_r) });
+    // la pila de monedas que crece
+    const n = Math.floor(14 * pr(T, t_s, 2.2)); for (let k = 0; k < n; k++) coin(c, 760 + (k % 2) * 8, 1150 - k * 16, 30);
+    if (n > 0) tag(c, 'SE VA SUMANDO', 760, 1200, { size: 28, bg: '#FFD3CB', sc: pb(T, t_s) });
+    person(c, 280, 1430, .8, { seed: 9, shirt: C.vio, ...idle(T), look: 1, mouth: T > t_s ? 'o' : 'flat', brow: T > t_s ? 1 : 0 });
   }); }
 
-// 3 · Antes
-if (has('antes')) { const s = 'antes', t0 = sec(s).t0, t_e = As(s, 'no tenía'), t_5 = As(s, 'cinco millones'), t_2 = As(s, 'veinte mil'), t_m = As(s, 'cada mes'), t_4 = As(s, 'doscientos cuarenta'), t_s = As(s, 'Solo por');
-  hit(t0 + .05, 14, 'whoosh'); hit(t_e + .1, 14, 'ping'); hit(t_5 + .1, 18, 'stamp'); hit(t_2 + .1, 26, 'impact'); hit(t_m + .05, 16, 'whoosh'); hit(t_4 + .15, 32, 'impact'); hit(t_s + .05, 16, 'stamp');
-  scene(s, 'blot', (c, T, L) => {
-    bg(c, T, { night: true }); Z(c, T, L, [[t0, 1.05], [t_5, 1.0], [t_2, 1.0], [t_2 + .3, 1.07], [t_m, 1.0], [t_4, 1.0], [t_4 + .3, 1.08]], shake(T, t_2) + shake(T, t_4));
-    tx(c, 'ANTES TE COSTABA', 540, 205, { size: 98, col: C.gold, sh: C.goldD, sc: pb(T, t0 - .4), max: 960 }); INKC = C.ink; tag(c, 'SI TU CUENTA NO TENÍA EXENCIÓN', 540, 312, { size: 38, bg: C.goldL, sc: pb(T, t0 - .2) * (1 + settle(T, t_e, { amp: .16, freq: 4, decay: 5 })) });
-    phone(c, 255, 640 + 5 * Math.sin(T * 2), 1.16, pb(T, t0 - .3), 24200, cc => { tx(cc, 'PASAR', 0, -140, { size: 38, f: 'ui' }); tx(cc, '$5.000.000', 0, -75, { size: 34, f: 'ui', max: 180, sc: 1 + settle(T, t_5, { amp: .2, freq: 4, decay: 5 }) }); tx(cc, '4x1.000', 0, 10, { size: 36, f: 'ui' }); tx(cc, T > t_2 - .2 ? '−$20.000' : '¿?', 0, 70, { size: 40, f: 'ui', max: 180, col: RED2, sc: T > t_2 - .2 ? pb(T, t_2 - .2) : 1 }); }, .03 * Math.sin(T * 2)); burst(c, 255, 720, T, t_2 + .05, { R: 400, col: RED2 });
-    box(c, 480, 410, 510, 460, '#FFFFFF', 24210, C.ink); for (let i = 0; i < 12; i++) { const x = 555 + (i % 4) * 120, y = 490 + Math.floor(i / 4) * 145, t = i ? t_m + i * .07 : t_2, on = T > t; c.save(); c.translate(x, y); const k = pb(T, t0 - .2 + i * .03) * (1 + settle(T, t, { amp: .2, freq: 4, decay: 5 })); c.scale(k, k); box(c, -50, -56, 100, 112, on ? PK : C.paper, 24220 + i); tx(c, String(i + 1), 0, -24, { size: 34, f: 'ui' }); tx(c, on ? '−20 mil' : '·', 0, 24, { size: 24, f: 'ui', col: RED2, max: 84 }); c.restore(); }
-    INKC = C.chalk; const p = pr(T, t_4 - .25, .5, easeIO); pill(c, p > 0 ? peso(lerp(20000, 240000, p)) + ' AL AÑO' : T > t_2 - .1 ? '$20.000 CADA VEZ' : '4 PESOS POR CADA 1.000', 540, 1000, { size: p > 0 ? 88 : 62, f: 'ui', col: p > 0 || T > t_2 - .1 ? PK : C.gold, sc: p > 0 ? pb(T, t_4 - .25) : T > t_2 - .1 ? pb(T, t_2 - .1) : pb(T, t0 - .1) * (1 + .03 * Math.sin(T * 5)) }); burst(c, 540, 1000, T, t_4 + .1, { R: 580, col: RED2 });
-    person(c, 540, 1440, .8, { seed: 5, shirt: YOU, ...idle(T), look: T > t_m ? 1 : -1, mouth: T > t_2 ? 'o' : 'flat', sweat: T > t_4 ? T : 0, armL: T > t_4 ? [2.7, .5 + .2 * Math.sin(T * 9)] : [1.9, 1.7], armR: T > t_4 ? [2.7, .5 + .2 * Math.cos(T * 9)] : undefined });
-    src(c, 'Ejemplo hipotético: $5.000.000 × 4 ÷ 1.000 = $20.000 · × 12 = $240.000', 1490);
-  }, true); }
-
-// 4 · A qué aplica
-if (has('aplica')) { const s = 'aplica', t0 = sec(s).t0, t_a = As(s, 'de ahorros'), t_c = As(s, 'corrientes'), t_b = As(s, 'billeteras'), t_u = As(s, 'el único');
-  hit(t0 + .05, 14, 'whoosh'); [t_a, t_c, t_b].forEach(t => hit(t + .1, 18, 'stamp')); hit(t_u + .1, 28, 'impact');
-  scene(s, 'iris', (c, T, L) => {
-    bg(c, T); Z(c, T, L, [[t0, 1.05], [t_a, 1.0], [t_b + .3, 1.05], [t_u, 1.0], [t_u + .3, 1.08]], shake(T, t_u));
-    tx(c, 'SÍ APLICA ENTRE', 540, 205, { size: 108, col: GRN, sh: C.goldL, sc: pb(T, t0 - .4), max: 960 });
-    [['CUENTA DE AHORROS', t_a], ['CUENTA CORRIENTE', t_c], ['BILLETERA DIGITAL', t_b]].forEach(([l, t], i) => { const on = T > t - .1, k = pb(T, t0 - .3 + i * .1) * (1 + settle(T, t, { amp: .1, freq: 4, decay: 5 })); c.save(); c.translate(540 + 5 * Math.sin(T * 1.8 + i), 390 + i * 180); c.scale(k, k); box(c, -430, -74, 860, 148, on ? MT : '#FFFFFF', 24300 + i * 3); if (i < 2) { c.save(); c.translate(-335, 8); c.scale(.3, .3); banco(c, 0, 0, 1, 1, 24310 + i * 9, '', i ? C.goldL : C.lav); c.restore(); } else phone(c, -335, 0, .28, 1, 24330); tx(c, l, 20, 4, { size: 58, f: 'ui', max: 540 }); visto(c, 365, 0, 42, on ? pb(T, t - .1) : 0, 24340 + i); c.restore(); });
-    pill(c, T > t_u - .1 ? 'TÚ, ÚNICO TITULAR' : 'TODAS A TU NOMBRE', 540, 985, { size: 72, f: 'ui', col: T > t_u - .1 ? MT : C.gold, sc: T > t_u - .1 ? pb(T, t_u - .1) : pb(T, t0 - .1) * (1 + .03 * Math.sin(T * 5)) }); burst(c, 540, 985, T, t_u + .05, { R: 560, col: GRN });
-    person(c, 540, 1440, .8, { seed: 5, shirt: YOU, ...idle(T), look: 0, mouth: T > t_u ? 'grin' : 'smile', armL: T > t_u ? [2.7, .4 + .2 * Math.sin(T * 7)] : undefined, armR: T > t_a ? [2.6, .4 + .2 * Math.cos(T * 6)] : undefined, jump: T > t_u ? 14 * Math.abs(Math.sin(T * 5)) : 0 });
-    src(c, 'En entidades vigiladas por la Superfinanciera o la Supersolidaria', 1490);
+// 3 · Ejemplo hipotético: $3.000.000 al mes → $12.000 al mes → $144.000 al año
+if (has('ejemplo')) { const s = 'ejemplo', t_e = As(s, 'Ejemplo hipotético:'), t_3 = As(s, 'tres millones'), t_12 = As(s, 'doce mil pesos'), t_a = As(s, 'ciento cuarenta y cuatro mil');
+  hit(t_e + .1, 12, 'stamp'); hit(t_3 + .1, 8, 'ping'); hit(t_12 + .2, 14, 'impact'); hit(t_a + .3, 18, 'stamp');
+  scene(s, TK ? 'iris' : 'whip', (c, T, L) => {
+    bg(c, T); camS(c, T, 540, key(T, [[0, 940], [t_a, 940], [t_a + .6, 980]]), key(T, [[0, 1.0], [t_a, 1.0], [t_a + .6, 1.06]]) + .012 * Math.sin(L));
+    tx(c, 'CUENTA SIN EXENCIÓN', 540, 200, { size: 80, col: C.ink, sc: pb(T, sec(s).t0 - .3), max: 1000 }); hipo(c, 310);
+    receipt(c, 290, 600, .9, -.03, [['MOVIDO EN EL MES', '$3.000.000', 0], ['GMF 4x1000', '−$12.000', pr(T, t_12, .5)]], pb(T, sec(s).t0 + .2), { seed: 7700 });
+    // 12 meses que caen como hojas de calendario
+    const MS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+    for (let k = 0; k < 12; k++) { const u = pr(T, t_12 + .5 + k * .12, .4, easeOutBack); if (u <= 0) continue; const x = 640 + (k % 4) * 100, y = 520 + Math.floor(k / 4) * 120;
+      c.save(); c.translate(x, y); c.scale(u, u); shp(c, R4(-42, -46, 84, 92), C.paper, { sharp: true, w: 3, lc: C.ink, seed: 7710 + k }); shp(c, R4(-42, -46, 84, 26), C.red, { sharp: true, w: 3, lc: C.ink, seed: 7730 + k });
+      tx(c, MS[k], 0, -33, { size: 16, f: 'ui', col: C.paper, sh: null }); tx(c, '12 MIL', 0, 12, { size: 20, f: 'ui', col: C.ink, sh: null }); c.restore(); }
+    if (T > t_a) { pill(c, '$144.000 AL AÑO', 540, 1000, { size: 66, f: 'ui', col: '#FFB4A6', sc: pb(T, t_a + .2) }); burst(c, 540, 1000, T, t_a + .3, { R: 200, col: C.red }); }
+    tag(c, 'SOLO POR MOVER TU PROPIA PLATA', 540, 1130, { size: 28, bg: C.paper, sc: pb(T, t_a + 1.2) });
+    person(c, 950, 1440, .6, { seed: 8, shirt: C.lav, flip: true, ...idle(T), look: -1, mouth: T > t_a ? 'o' : 'flat', brow: T > t_12 ? 1 : 0, sweat: T > t_a ? T : 0 });
   }); }
 
-// 5 · Ojo
-if (has('ojo')) { const s = 'ojo', t0 = sec(s).t0, t_o = As(s, 'otra persona'), t_e = As(s, 'sacar efectivo'), t_d = As(s, 'dos titulares'), t_s = As(s, 'Ahí siguen');
-  hit(t0 + .05, 22, 'impact'); [t_o, t_e, t_d].forEach(t => hit(t + .1, 22, 'stamp')); hit(t_s + .05, 20, 'stamp');
-  scene(s, 'drop', (c, T, L) => {
-    bg(c, T); Z(c, T, L, [[t0, 1.08], [t_o, 1.0], [t_o + .3, 1.05], [t_e, 1.0], [t_e + .3, 1.05], [t_d, 1.0], [t_d + .3, 1.06], [t_s, 1.0], [t_s + .5, 1.05]], shake(T, t0) + shake(T, t_d));
-    tx(c, 'OJO: NO CUBRE ESTO', 540, 205, { size: 94, col: RED2, sh: C.goldL, sc: pb(T, t0 - .4), max: 960 });
-    [['ENVIARLE A OTRA PERSONA', t_o], ['SACAR EFECTIVO', t_e], ['CUENTA CON DOS TITULARES', t_d]].forEach(([l, t], i) => { const on = T > t - .1, k = pb(T, t0 - .3 + i * .1) * (1 + settle(T, t, { amp: .1, freq: 4, decay: 5 })); c.save(); c.translate(540 - 5 * Math.sin(T * 1.8 + i), 390 + i * 180); c.scale(k, k); box(c, -440, -74, 880, 148, on ? PK : '#FFFFFF', 24400 + i * 3); tx(c, l, -55, 4, { size: 54, f: 'ui', max: 650 }); equis(c, 360, 0, 38, on ? pb(T, t - .1) : 0, 24410 + i * 2); c.restore(); });
-    pill(c, 'AHÍ SIGUEN LAS REGLAS DE SIEMPRE', 540, 985, { size: 46, f: 'ui', col: C.gold, sc: pb(T, t0 - .1) * (1 + settle(T, t_s, { amp: .14, freq: 4, decay: 5 })) * (1 + .015 * Math.sin(T * 5)) });
-    person(c, 330, 1440, .8, { seed: 5, shirt: YOU, ...idle(T), look: 1, mouth: T > t_o ? 'o' : 'flat', armR: T > t_o && T < t_e ? [2.3, .3 + .2 * Math.sin(T * 6)] : undefined, armL: T > t_d ? [1.9, 1.7] : undefined }); person(c, 750, 1440, .8, { seed: 23, shirt: C.lav, ...idle(T, 1), look: -1, mouth: T > t_d ? 'flat' : 'smile', armL: T > t_o && T < t_e ? [2.3, .3 + .2 * Math.cos(T * 6)] : undefined, armR: T > t_d ? [1.9, 1.7] : undefined });
-    src(c, 'Sigue aparte el cupo general exento de 350 UVT al mes', 1490);
+// 4 · La exención: cuentas de ahorro de una sola persona, hasta 350 UVT al mes (≈ $18,3 millones en 2026). Short: + el «ojo».
+if (has('exencion')) { const s = 'exencion', t_b = TK ? As(s, 'buena noticia:') : As(s, 'Pero las'), t_c = As(s, 'cuentas de ahorro'), t_u = As(s, 'trescientas cincuenta'), t_m = As(s, 'dieciocho millones');
+  const t_o = TK ? null : As(s, 'Ojo:'), t_co = TK ? null : As(s, 'cuentas corrientes'), t_d = TK ? null : As(s, 'dos titulares.');
+  hit(t_b + .1, 10, 'ping'); hit(t_c + .1, 10, 'impact'); hit(t_u + .2, 12, 'stamp'); hit(t_m + .2, 16, 'impact'); if (t_o) { hit(t_o + .1, 12, 'stamp'); hit(t_co + .2, 10, 'impact'); hit(t_d + .2, 10, 'impact'); }
+  const tSw = t_o ? t_o - .2 : 999;
+  scene(s, TK ? 'drop' : 'iris', (c, T, L) => {
+    bg(c, T); camS(c, T, 540, 940, (T < tSw ? key(T, [[sec(s).t0, 1.0], [t_m, 1.0], [t_m + .6, 1.05]]) : key(T, [[tSw, 1.06], [tSw + .5, 1.0]])) + .012 * Math.sin(L));
+    if (T < tSw) {
+      tx(c, 'LA EXENCIÓN', 540, 200, { size: 100, col: GRND, sh: C.ink, sc: pb(T, sec(s).t0 - .3) });
+      shield(c, 800, 600, 1.0, T, pb(T, t_b));
+      acct(c, 330, 600, 1.0, -.03, 'CUENTA DE AHORROS', 'UNA SOLA PERSONA', C.goldL, pb(T, t_c - .1));
+      pill(c, 'HASTA 350 UVT AL MES', 540, 880, { size: 52, f: 'ui', col: C.gold, sc: pb(T, t_u) });
+      pill(c, '≈ $18,3 MILLONES EN 2026', 540, 1000, { size: 46, f: 'ui', col: GRN, sc: pb(T, t_m) }); burst(c, 540, 1000, T, t_m + .2, { R: 180 });
+      src(c, 'Estatuto Tributario art. 879 y 881-1 · UVT 2026: $52.374 (Res. DIAN 000238 de 2025) → 350 UVT = $18.330.900', 1100);
+      person(c, 540, 1460, .75, { seed: 5, shirt: C.gold, ...idle(T), mouth: T > t_m ? 'grin' : 'smile', armL: T > t_m ? [2.6, .3] : undefined, armR: T > t_m ? [2.6, .3] : undefined });
+    } else {
+      tx(c, 'OJO: NO APLICA A', 540, 200, { size: 90, col: C.red, sh: C.ink, sc: pb(T, tSw), max: 1000 });
+      acct(c, 540, 520, 1.0, -.03, 'CUENTA CORRIENTE', 'PAGA EN CUALQUIER RETIRO', C.paper, pb(T, t_co - .1), pr(T, t_co + .4, .4));
+      acct(c, 540, 820, 1.0, .03, 'CUENTA CONJUNTA', 'DOS TITULARES', C.paper, pb(T, t_d - .1), pr(T, t_d + .4, .4));
+      person(c, 540, 1440, .75, { seed: 6, shirt: C.navy, ...idle(T), look: 1, mouth: 'o', brow: 1 });
+      src(c, 'Gerencie (actualizado 3 oct. 2026) · DIAN, Concepto 005976 de 2024', 1060);
+    }
   }); }
 
-// 6 · Reclama
-if (has('reclamo')) { const s = 'reclamo', t0 = sec(s).t0, t_r = As(s, 'revisa tu'), t_c = As(s, 'Si te lo'), t_e = As(s, 'reclama por'), t_a = As(s, 'ciento treinta') - .35;
-  hit(t0 + .05, 14, 'whoosh'); hit(t_r + .1, 20, 'stamp'); hit(t_c + .1, 22, 'impact'); hit(t_e + .05, 18, 'whoosh'); hit(t_a + .1, 30, 'impact');
-  scene(s, 'news', (c, T, L) => {
-    bg(c, T); Z(c, T, L, [[t0, 1.05], [t_r, 1.0], [t_r + .3, 1.06], [t_c, 1.0], [t_e, 1.0], [t_a, 1.0], [t_a + .3, 1.08]], shake(T, t_c) + shake(T, t_a));
-    const e = T > t_e - .1; tx(c, e ? 'RECLAMA POR ESCRITO' : 'REVISA TU EXTRACTO', 540, 205, { size: 88, col: e ? RED2 : C.ink, sh: C.goldL, sc: e ? pb(T, t_e - .1) : pb(T, t0 - .4) * (1 + settle(T, t_r, { amp: .1, freq: 4, decay: 5 })), max: 960 });
-    const k = pb(T, t0 - .3); hoja(c, 290, 620, 1.0, k, 24500, 'EXTRACTO', -.03 + .015 * Math.sin(T * 2)); [['TRASLADO', '$5 M'], ['4x1.000', T > t_c ? '−$20.000' : '¿?'], ['MERCADO', '−$180.000']].forEach(([a, b], i) => { if (k < .9) return; const y = 510 + i * 105, on = i === 1 && T > t_c; if (i === 1) box(c, 108, y - 40, 364, 84, on ? PK : C.goldL, 24510); tx(c, a, 205, y, { size: 28, f: 'ui', max: 170 }); tx(c, b, 385, y, { size: 34, f: 'ui', col: i ? RED2 : C.ink, max: 160 }); });
-    if (!e) { const mx = 290 + 130 * Math.sin(T * 1.9), my = 620 + 90 * Math.cos(T * 1.3); c.save(); c.globalAlpha = .28; c.fillStyle = C.lav; c.beginPath(); c.arc(mx, my, 78, 0, TAU); c.fill(); c.restore(); ring(c, mx, my, 80, 80, 1, { seed: 24520, w: 13, col: C.navy }); ln(c, [[mx + 58, my + 58], [mx + 130, my + 130]], { w: 22, col: C.navy, straight: true, seed: 24521 }); }
-    hoja(c, 790, 620, 1.0, pb(T, t0 - .15) * (1 + settle(T, t_e, { amp: .1, freq: 4, decay: 5 })), 24530, 'TU RECLAMO', .03 + .015 * Math.cos(T * 2)); if (T > t0 + .2) { for (let i = 0; i < 3; i++) { const p = pr(T, t_e + i * .3, .4); ln(c, [[620, 500 + i * 48], [950 - i * 60, 500 + i * 48]], { w: 8, col: e ? '#8E8C85' : '#DAD7CE', p: e ? p : 1, straight: true, seed: 24540 + i }); } const on = T > t_a - .2; tx(c, on ? 'ART. 137' : '¿ARTÍCULO?', 790, 705, { size: on ? 84 : 50, f: 'ui', col: on ? GRN : C.goldD, sc: on ? pb(T, t_a - .2) : 1, max: 370 }); if (on) tx(c, 'LEY 2646 DE 2026', 790, 790, { size: 40, f: 'ui', sc: pb(T, t_a), max: 370 }); } burst(c, 790, 705, T, t_a + .05, { R: 440, col: GRN });
-    pill(c, T > t_a - .1 ? 'ANOTA: ARTÍCULO 137' : T > t_c ? '¿TE LO COBRARON?' : 'ALGUNOS BANCOS PUEDEN TARDAR', 540, 1000, { size: T > t_c ? 64 : 48, f: 'ui', col: T > t_a - .1 ? MT : C.gold, sc: T > t_a - .1 ? pb(T, t_a - .1) : T > t_c ? pb(T, t_c) : pb(T, t0 - .1) * (1 + .03 * Math.sin(T * 5)) });
-    person(c, 540, 1440, .8, { seed: 22, shirt: C.navy2, ...idle(T), look: e ? 1 : -1, mouth: T > t_c && !e ? 'o' : 'smile', armR: e ? [2.4, .3 + .2 * Math.sin(T * 6)] : undefined, armL: !e ? [2.3, .3 + .2 * Math.sin(T * 5)] : undefined });
-    src(c, 'Extracto de ejemplo', 1490);
-  }); }
-
-// 7 · La jugada
-if (has('jugada')) { const s = 'jugada', t0 = sec(s).t0, t_s = As(s, 'Para separar'), t_g = As(s, 'para el gasto'), t_c = As(s, 'para tu colchón'), t_i = As(s, 'para invertir');
-  const J = [['GASTO', C.lav, t_g], ['COLCHÓN', C.gold, t_c], ['INVERTIR', '#5FBF82', t_i]];
-  hit(t0 + .05, 14, 'whoosh'); hit(t_s + .1, 24, 'impact'); J.forEach(q => hit(q[2] + .1, 22, 'stamp'));
+// 5 · TikTok · Ojo: corrientes y cuentas con dos titulares no tienen la exención; lo que pase del tope, paga
+if (has('ojo')) { const s = 'ojo', t_c = As(s, 'cuentas corrientes'), t_d = As(s, 'dos titulares.'), t_t = As(s, 'del tope'), t_p = As(s, 'sí paga.');
+  hit(t_c + .2, 12, 'impact'); hit(t_d + .2, 12, 'impact'); hit(t_t + .1, 8, 'ping'); hit(t_p + .1, 16, 'stamp');
   scene(s, 'wipe', (c, T, L) => {
-    bg(c, T); Z(c, T, L, [[t0, 1.06], [t_s, 1.0], [t_s + .3, 1.06], [t_g, 1.0], [t_i, 1.0], [t_i + .3, 1.08]], shake(T, t_s) + shake(T, t_i));
-    tx(c, T > t_s - .1 ? 'SEPARA TU PLATA' : '¿PARA QUÉ TE SIRVE?', 540, 205, { size: T > t_s - .1 ? 106 : 80, col: T > t_s - .1 ? GRN : C.ink, sh: C.goldL, sc: T > t_s - .1 ? pb(T, t_s - .1) : pb(T, t0 - .4), max: 960 });
-    pill(c, 'TU SUELDO', 540, 350, { size: 62, f: 'ui', col: MT, sc: pb(T, t0 - .3) * (1 + settle(T, t_s, { amp: .12, freq: 4, decay: 5 })) * (1 + .02 * Math.sin(T * 5)) });
-    J.forEach(([l, col, t], i) => { const x = 205 + i * 335; frasco(c, x, 720 + 4 * Math.sin(T * 2 + i), 1.02, pb(T, t0 - .25 + i * .1) * (1 + settle(T, t, { amp: .12, freq: 4, decay: 5 })), 24600 + i * 4, l, clp((T - t + .2) / .7) * .85 + .1, col); const t2 = Math.max(0, T - t_s); for (let j = 0; j < 3; j++) { const u = ((t2 * .9 + j / 3 + i * .13) % 1); if (T > t_s) coin(c, lerp(540, x, u), lerp(410, 540, u * u), 24, Math.min(1, 5 * u, 5 * (1 - u))); } });
-    pill(c, 'MOVERLA: $0 DE 4x1.000', 540, 985, { size: 62, f: 'ui', col: T > t_s ? MT : C.gold, sc: pb(T, t0 - .1) * (1 + settle(T, t_i, { amp: .14, freq: 4, decay: 5 })) }); burst(c, 875, 720, T, t_i + .05, { R: 440, col: GRN });
-    person(c, 540, 1440, .82, { seed: 5, shirt: YOU, ...idle(T), look: T > t_i ? 1 : T > t_c ? 0 : -1, mouth: T > t_s ? 'grin' : 'smile', armL: T > t_g ? [2.6, .4 + .2 * Math.sin(T * 6)] : undefined, armR: T > t_i ? [2.6, .4 + .2 * Math.cos(T * 6)] : undefined, jump: T > t_i ? 16 * Math.abs(Math.sin(T * 5)) : 0 });
-    src(c, 'Entre cuentas donde eres el único titular', 1490);
+    bg(c, T); camS(c, T, 540, 940, key(T, [[0, 1.0], [t_p, 1.0], [t_p + .5, 1.05]]) + .012 * Math.sin(L));
+    tx(c, 'OJO: NO APLICA A', 540, 200, { size: 90, col: C.red, sh: C.ink, sc: pb(T, sec(s).t0 - .3), max: 1000 });
+    acct(c, 290, 520, .85, -.04, 'CUENTA CORRIENTE', 'PAGA EN CUALQUIER RETIRO', C.paper, pb(T, sec(s).t0 + .1), pr(T, t_c + .4, .4));
+    acct(c, 790, 520, .85, .04, 'CUENTA CONJUNTA', 'DOS TITULARES', C.paper, pb(T, t_d - .2), pr(T, t_d + .4, .4));
+    // barra del tope mensual que se llena y se pasa
+    const y = 880, g = pr(T, sec(s).t0 + .3, Math.max(1.4, t_t + .3 - sec(s).t0), easeIO); shp(c, R4(140, y - 40, 800, 80), C.paper, { sharp: true, w: 5, lc: C.ink, seed: 7800 });
+    shp(c, R4(140, y - 40, 680 * Math.min(1, g / .85), 80), GRN, { sharp: true, line: false }); if (g > .85) shp(c, R4(820, y - 40, 120 * (g - .85) / .15, 80), C.red, { sharp: true, line: false });
+    ln(c, [[820, y - 70], [820, y + 70]], { w: 6, col: C.ink, straight: true, seed: 7801 }); tx(c, 'TOPE 350 UVT', 820, y - 100, { size: 24, f: 'ui' });
+    stamp(c, 'LO QUE PASE DEL TOPE, PAGA', 540, 1050, T, t_p + .1, { size: 50, col: C.red, rot: -.03 });
+    person(c, 540, 1480, .7, { seed: 6, shirt: C.navy, ...idle(T), look: 1, mouth: 'o', brow: 1 });
+    src(c, 'Gerencie (actualizado 3 oct. 2026) · DIAN, Concepto 005976 de 2024', 1150);
   }); }
 
-// 8 · Cierre
-if (has('cierre')) { const s = 'cierre', t0 = sec(s).t0, t_d = As(s, 'dejó de'), t_cm = As(s, 'Te leo'), t_cc = As(s, 'Contenido educativo.'), t_end = DD.words[DD.words.length - 1][2];
-  hit(t0 + .05, 16, 'whoosh'); hit(t_d + .05, 20, 'stamp'); sfx(t_cm + .3, 'ping'); sfx(t_end + .2, 'ping');
+// 6 · Cierre (noche): revisa tu extracto y pregúntale a tu banco
+if (has('cierre')) { const s = 'cierre', t_r = As(s, TK ? 'Revisa tu extracto.' : 'Revisa tu extracto,'), t_b = As(s, 'pregúntale a tu banco'), t_h = As(s, 'Haz tu cuenta.'), t_end = DD.words[DD.words.length - 1][2];
+  hit(t_r + .1, 10, 'ping'); hit(t_b + .1, 12, 'stamp'); hit(t_h + .1, 14, 'stamp'); sfx(t_end + .2, 'ping');
   scene(s, 'blot', (c, T, L) => {
     bg(c, T, { night: true }); camS(c, T, 540, 960, 1.0 + .015 * Math.sin(L * .9));
-    tx(c, '¿TU BANCO YA DEJÓ', 540, 220, { size: 92, col: C.gold, sh: C.goldD, sc: pb(T, t0 - .3), max: 960 }); tx(c, 'DE COBRÁRTELO?', 540, 330, { size: 98, col: C.chalk, sh: null, sc: pb(T, t0 - .15) * (1 + settle(T, t_d, { amp: .1, freq: 4, decay: 5 })), max: 960 });
-    INKC = C.ink; banco(c, 540, 610, .85, pb(T, t0 - .2), 24700, 'TU BANCO', C.lav); INKC = C.chalk; const o = Math.floor((T - t0) * 2) % 2; pill(c, 'SÍ', 215, 610, { size: 92, f: 'ui', col: MT, sc: pb(T, t0) * (o ? 1 : 1.14) }); pill(c, 'NO', 865, 610, { size: 92, f: 'ui', col: PK, sc: pb(T, t0 + .1) * (o ? 1.14 : 1) });
-    closing(c, T, L, t0, t_cm, t_cc, t_end);
+    for (let k = 0; k < 16; k++) { const x = (k * 197) % 1040 + 20, y = (k * 131) % 420 + 80, a = .35 + .55 * Math.abs(Math.sin(T * 2 + k)); c.save(); c.globalAlpha = a; c.fillStyle = C.gold; c.beginPath(); c.arc(x, y, 3, 0, TAU); c.fill(); c.restore(); }
+    tx(c, 'REVISA TU EXTRACTO', 540, 280, { size: 72, col: C.chalk, sh: C.goldD, clipP: pr(T, t_r - .2, .6, easeIO), max: 1000 });
+    tx(c, '¿TE COBRAN SIN PASAR EL TOPE?', 540, 380, { size: 50, col: C.lav, sh: null, clipP: pr(T, t_r + .6, .6, easeIO), max: 1000 });
+    receipt(c, 540, 700, 1.0, -.03, [['TRANSFERENCIA', '−$500.000', 0], ['GMF 4x1000', '−$2.000', pr(T, t_r + .4, .6)], ['RETIRO CAJERO', '−$300.000', 0]], pb(T, sec(s).t0 + .2), { seed: 7900, title: 'TU EXTRACTO (EJEMPLO)' });
+    // lupa sobre la línea del GMF
+    if (T > t_r) { const lx = 560 + 20 * Math.sin(T * 2), ly = 700; c.save(); c.strokeStyle = C.gold; c.lineWidth = 12; c.beginPath(); c.arc(lx, ly, 90, 0, TAU); c.stroke(); ln(c, [[lx + 64, ly + 64], [lx + 150, ly + 150]], { w: 20, col: C.gold, straight: true, seed: 7910 }); c.restore(); }
+    tag(c, 'PREGÚNTALE A TU BANCO', 540, 960, { size: 40, bg: C.goldL, sc: pb(T, t_b) });
+    tx(c, 'HAZ TU CUENTA', 540, 1100, { size: 104, col: C.gold, sh: null, sc: pb(T, t_h) });
+    const ke = pr(T, t_end + .15, .5); if (ke > 0) { tx(c, 'Contenido educativo. No es una recomendación de inversión.', 540, 1380, { size: 30, f: 'ui', col: C.chalk, al: ke, max: 980 }); tx(c, 'TITÁN HOLDING', 540, 1450, { size: 50, col: C.gold, sh: null, al: ke }); }
   }, true); }
 
-function cover(c) { drawScene(c, SC[0], SC[0].t1 - .12); resetT(c); INKC = C.ink; }
-startFilm('cuentas_propias_4x1000', cover);
+// ================= portada =================
+function cover(c) { const t = As('gancho', 'cuatro por mil.'); drawScene(c, SC[0], Math.min(t + 1.0, SC[0].t1 - .05)); resetT(c); INKC = C.ink; tx(c, 'TITÁN HOLDING', 540, 70, { size: 24, f: 'ui', al: .7 }); }
+startFilm('cuatro-por-mil', cover);

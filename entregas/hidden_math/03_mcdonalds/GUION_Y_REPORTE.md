@@ -24,3 +24,4 @@ Estilo: ciudad isométrica en 3D. 46,8 s de voz (Drew, 757 créditos). Pedido po
 - Transcripción: 15 de 15 frases coinciden («2025» es solo formato).
 - «Leases», suelta, sonó como «releases» por el recorte; en la frase, bien.
 - Textos en pantalla: lift it up (levántalo), the ground (el suelo), not run by (no lo maneja), franchise owners (dueños de franquicias), the usual deal (el trato usual), owns or leases (es dueño o arrienda), goes to the landlord (va para el arrendador), now take every… (ahora suma cada…), sold at McD's own stores (vendido en sus propios locales), less! (¡menos!), who wins? / rent wins (¿quién gana? / gana el arriendo), own registers (cajas propias), may help pay rent (puede ayudar a pagar el arriendo).
+- Con la música encima, «seats» (segundo 20,4) se transcribió como «seeds»; la voz sola está bien y en pantalla se lee SEATS. **Duda menor: escucharla.**

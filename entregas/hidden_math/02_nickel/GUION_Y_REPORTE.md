@@ -26,3 +26,4 @@ Estilo: videojuego de 8 bits. 48,6 s de voz (Drew, 730 créditos). Pedido por La
 - «Illegal», suelta, salió una vez como «legal» porque el recorte se comía el comienzo; con el recorte completo, bien.
 - Textos en pantalla: cost to make one nickel? (¿costo de hacer una moneda de 5¢?), higher (más), costs / worth (cuesta / vale), still losing (sigue perdiendo), money pit (pozo sin fondo), player 2 (jugador 2), secret level? (¿nivel secreto?), do not melt (no derretir), new law (ley nueva), allowed, not in use yet (permitido, aún sin usar), keep it / game over (dejarla / fin del juego), comment to play (comenta para jugar). Las adivinanzas del comienzo (7¢?, 31¢?…) son parte del juego.
 - El «score» que baja de 8 en 8 centavos es ilustrativo.
+- Con la música encima: solo diferencias de formato. El efecto que tapaba «higher» se bajó.

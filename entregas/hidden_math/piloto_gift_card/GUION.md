@@ -1,4 +1,4 @@
-# Piloto · tarjetas de regalo · guion v2 (2 ene 2027) · PENDIENTE DE APROBACIÓN
+# Piloto · tarjetas de regalo · guion v2 (2 ene 2027) · APROBADO por Lady (2 ene 2027)
 837 caracteres, 147 palabras, ~52–60 s. Texto exacto para la voz: `voz_en.txt`.
 
 | # | Inglés (voz) | Español (traducción de vuelta) |

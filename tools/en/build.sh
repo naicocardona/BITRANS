@@ -1,0 +1,5 @@
+#!/bin/bash
+# Arma el film de «Who Pockets That?»: build.sh <film.js> <words.json> <carpeta>
+set -e; D=$(cd "$(dirname "$0")" && pwd); mkdir -p "$3"; cp $D/lib.js $D/fonts/*.woff2 "$3/"; cp "$1" "$3/film.js"
+python3 -c "import json,sys;print('const DATA='+json.dumps(json.load(open(sys.argv[1])))+';const CAL='+open(sys.argv[2]).read()+';')" "$2" $D/california.json > "$3/data.js"
+echo '<!doctype html><meta charset=utf-8><body><script src=data.js></script><script src=lib.js></script><script src=film.js></script>' > "$3/film.html"
